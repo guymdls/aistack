@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIStack — AI Workload Architectures &amp; Data Paths</title>
+  <meta name="description" content="Interactive systems architecture explorer mapping frontier AI training, disaggregated LLM serving, RAG pipelines, billion-scale vector search, post-training RLHF/QLoRA, and checkpointing onto compute, memory, interconnect, and storage data paths.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230F172A'/%3E%3Cpath d='M9 22L16 8L23 22' stroke='%237C3AED' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M11.6 17.5H20.4' stroke='%23A78BFA' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8.5' r='2.3' fill='%23C4B5FD'/%3E%3Ccircle cx='9.2' cy='22' r='2.3' fill='%237C3AED'/%3E%3Ccircle cx='22.8' cy='22' r='2.3' fill='%237C3AED'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to AIStack workspace</a>
+
+  <!-- =========================================================
+       STICKY HEADER: SUITE NAV, BRAND, CATEGORY FILTER & SEARCH
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <!-- Row 1: Suite Navigation, Brand Identity & View Toggle -->
+    <div class="header-primary">
+      <div class="container header-primary-inner">
+        <div class="header-left">
+          <a class="back-portfolio-link" href="https://guymdls.github.io/" title="Back to Guy Medalsi portfolio">
+            <span class="back-arrow" aria-hidden="true">&larr;</span>
+            <span>Guy Medalsi</span>
+          </a>
+
+          <span class="header-sep" aria-hidden="true"></span>
+
+          <a class="brand" id="brand-home-link" href="#main-workspace" aria-label="AIStack Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="28" height="28" rx="6" fill="#0F172A"/>
+                <path d="M9.2 22L16 8.5L22.8 22" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11.6 17.5H20.4" stroke="#A78BFA" stroke-width="2.1" stroke-linecap="round"/>
+                <circle cx="16" cy="8.5" r="2.3" fill="#DDD6FE"/>
+                <circle cx="9.2" cy="22" r="2.3" fill="#8B5CF6"/>
+                <circle cx="22.8" cy="22" r="2.3" fill="#8B5CF6"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title-row">
+                <span class="brand-title">AIStack</span>
+                <span class="brand-badge">6 WORKLOADS</span>
+              </span>
+              <span class="brand-subtitle">AI Workload Architectures &amp; Data Paths</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="suite-nav" aria-label="Systems architecture suite">
+          <a class="suite-nav-link" href="https://guymdls.github.io/archstack/" title="Compute, Memory, Interconnect &amp; NVMe Systems Explorer">
+            <span class="suite-dot" style="--suite-color:#2563EB" aria-hidden="true"></span>
+            <span>ArchStack</span>
+          </a>
+          <a class="suite-nav-link" href="https://guymdls.github.io/speclab/" title="NVMe Rev 2.4 &amp; OCP HBF v0.7.0 Specification Explorer">
+            <span class="suite-dot" style="--suite-color:#DC2626" aria-hidden="true"></span>
+            <span>SpecLab</span>
+          </a>
+          <a class="suite-nav-link" href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer" title="Interactive 3D Enterprise NVMe SSD Lab">
+            <span class="suite-dot" style="--suite-color:#059669" aria-hidden="true"></span>
+            <span>NVMe 3D Lab</span>
+            <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </nav>
+
+        <div class="header-right">
+          <div class="browse-mode-switch" role="group" aria-label="Workspace view mode">
+            <button type="button" class="mode-btn is-active" data-browse-mode="carousel" aria-pressed="true" title="Inspect one focused AI workload diagram at a time">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2.8" width="12" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="2" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
+                <rect x="6.5" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
+                <rect x="11" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
+              </svg>
+              <span>Carousel</span>
+            </button>
+            <button type="button" class="mode-btn" data-browse-mode="grid" aria-pressed="false" title="Browse all AI workload plates in a 3-column card grid">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2.2" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="9" y="2.2" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="2" y="9" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="9" y="9" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span>Card Grid</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Category Filter Pills & Live Technical Search -->
+    <div class="header-filter-bar" aria-label="Workload category filter and search">
+      <div class="container filter-bar-inner">
+        <div class="category-pills" id="category-filter-pills" role="tablist" aria-label="Filter AI workloads by category">
+          <!-- Populated dynamically from window.AISTACK_DATA.categories -->
+        </div>
+
+        <div class="filter-search-group">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="workload-search"
+              class="search-input"
+              placeholder="Search TP, FSDP, Prefill, KV-Cache, MoE, HBF, RAG, DiskANN, QLoRA, GRPO..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search AI workload plates, bottlenecks, memory tiers, submodules, and traces"
+            >
+            <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search query" hidden>&times;</button>
+            <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <span class="result-counter" id="result-counter">6 workloads</span>
+          <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN EXPLORER WORKSPACE
+       ========================================================= -->
+  <main id="main-workspace" class="workspace-main">
+    <div class="container">
+
+      <!-- Empty Filter State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-state-code">0 MATCHING WORKLOADS</div>
+        <h2>No AI workload plates match your active filter</h2>
+        <p>Try searching for terms like <code>FSDP</code>, <code>KV-Cache</code>, <code>3D HBF</code>, <code>BM25</code>, <code>DiskANN</code>, <code>QLoRA</code>, <code>GRPO</code>, or <code>GDS</code>, or reset filters to view all 6 workloads.</p>
+        <button type="button" class="primary-btn" id="empty-reset-btn">Reset All Filters</button>
+      </div>
+
+      <!-- =====================================================
+           MODE A: CAROUSEL WORKSPACE (DEFAULT)
+           ===================================================== -->
+      <section class="carousel-workspace" id="carousel-workspace" aria-label="Interactive AI workload carousel">
+        <!-- Horizontal Plate Filmstrip (A01 – A06) -->
+        <div class="filmstrip-bar" id="filmstrip-bar">
+          <div class="filmstrip-track" id="filmstrip-track" role="tablist" aria-label="Select AI workload plate">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Focused Active Plate Stage -->
+        <article class="plate-stage" id="active-plate-stage" aria-live="polite">
+          <!-- Plate Header Strip -->
+          <header class="plate-stage-header">
+            <div class="plate-header-meta">
+              <div class="plate-badges-row" id="stage-badges"></div>
+              <h1 class="plate-title" id="stage-title">Loading AI Workload...</h1>
+              <p class="plate-subtitle" id="stage-subtitle"></p>
+            </div>
+
+            <div class="plate-header-controls">
+              <div class="plate-stepper" aria-label="Navigate workload plates">
+                <button type="button" class="stepper-btn" id="stage-prev-btn" title="Previous workload (Left Arrow)" aria-label="Previous workload">
+                  <span aria-hidden="true">&#9664;</span>
+                  <span class="stepper-text">Prev</span>
+                </button>
+                <span class="stepper-counter" id="stage-counter">01 / 06</span>
+                <button type="button" class="stepper-btn" id="stage-next-btn" title="Next workload (Right Arrow)" aria-label="Next workload">
+                  <span class="stepper-text">Next</span>
+                  <span aria-hidden="true">&#9654;</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Interactive SVG Architecture Diagram Frame -->
+          <div class="stage-figure-frame" id="stage-figure-frame">
+            <div class="stage-visual-toolbar">
+              <div class="toolbar-left">
+                <span class="pane-tag">INTERACTIVE DATA-PATH DIAGRAM</span>
+                <span class="toolbar-hint">Click any block in the diagram to isolate &amp; trace its stage</span>
+              </div>
+
+              <div class="toolbar-right">
+                <button type="button" class="toolbar-ghost-btn" id="stage-reset-overview-btn" title="Return diagram to full overview" hidden>
+                  Overview
+                </button>
+                <button type="button" class="expand-btn" id="stage-expand-btn" title="Expand diagram into fullscreen inspector">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9.2 6.8M2.5 13.5L6.8 9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Expand Fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SVG Diagram Canvas -->
+            <div class="stage-diagram-pane">
+              <div class="stage-diagram-host" id="stage-diagram-host"></div>
+            </div>
+
+            <!-- Interactive Walkthrough Control Bar -->
+            <div class="walkthrough-bar" id="stage-walkthrough-bar">
+              <div class="walkthrough-controls">
+                <div class="walkthrough-transport">
+                  <button type="button" class="wt-btn wt-prev" id="stage-wt-prev" aria-label="Previous walkthrough step">&#9664; Back</button>
+                  <button type="button" class="wt-btn wt-play" id="stage-wt-play" aria-pressed="false">&#9654; Play walkthrough</button>
+                  <button type="button" class="wt-btn wt-next" id="stage-wt-next" aria-label="Next walkthrough step">Next &#9654;</button>
+                  <div class="wt-step-pills" id="stage-wt-steps" role="tablist" aria-label="Jump to walkthrough step">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <div class="walkthrough-speed" role="group" aria-label="Walkthrough playback speed">
+                  <span class="speed-group-label">SPEED</span>
+                  <div class="speed-pills" id="stage-wt-speed-pills">
+                    <button type="button" class="speed-btn" data-stage-wt-speed="0.5" aria-pressed="false">0.5&times;</button>
+                    <button type="button" class="speed-btn is-active" data-stage-wt-speed="1" aria-pressed="true">1&times;</button>
+                    <button type="button" class="speed-btn" data-stage-wt-speed="1.5" aria-pressed="false">1.5&times;</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="walkthrough-caption" id="stage-wt-caption">
+                <span class="wt-step-badge" id="stage-wt-step">OVERVIEW</span>
+                <strong class="wt-caption-title" id="stage-wt-title">Overview</strong>
+                <p class="wt-caption-text" id="stage-wt-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean 3-Tab Technical Datasheet Below Stage -->
+          <div class="stage-datasheet" id="stage-datasheet">
+            <div class="ds-tab-bar" id="datasheet-tabs" role="tablist" aria-label="Workload datasheet sections">
+              <button type="button" class="ds-tab is-active" role="tab" aria-selected="true" aria-controls="ds-panel-arch" id="ds-tab-arch" data-ds-tab="arch">
+                Architecture &amp; Trace
+              </button>
+              <button type="button" class="ds-tab" role="tab" aria-selected="false" aria-controls="ds-panel-specs" id="ds-tab-specs" data-ds-tab="specs">
+                Bottlenecks &amp; Specs
+              </button>
+              <button type="button" class="ds-tab" role="tab" aria-selected="false" aria-controls="ds-panel-refs" id="ds-tab-refs" data-ds-tab="refs">
+                Submodules &amp; Cross-Refs <span class="ds-tab-badge" id="ds-refs-count">0</span>
+              </button>
+            </div>
+
+            <div class="ds-panel" id="ds-panel-arch" role="tabpanel" aria-labelledby="ds-tab-arch"></div>
+            <div class="ds-panel" id="ds-panel-specs" role="tabpanel" aria-labelledby="ds-tab-specs" hidden></div>
+            <div class="ds-panel" id="ds-panel-refs" role="tabpanel" aria-labelledby="ds-tab-refs" hidden></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- =====================================================
+           MODE B: COMPACT 3-COLUMN CARD GRID WORKSPACE
+           ===================================================== -->
+      <section class="grid-workspace" id="grid-workspace" aria-label="AI workload card deck" hidden>
+        <div class="grid-deck-header" id="grid-deck-header">
+          <div class="grid-deck-title-wrap">
+            <span class="grid-deck-kicker" id="grid-deck-kicker">ALL WORKLOADS</span>
+            <h1 class="grid-deck-title" id="grid-deck-title">AI Workload Architectures &amp; Data Paths</h1>
+          </div>
+          <span class="grid-deck-count" id="grid-deck-count">6 interactive plates</span>
+        </div>
+
+        <div class="summary-cards-grid" id="card-grid-container">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FULLSCREEN DIAGRAM INSPECTOR MODAL
+       ========================================================= -->
+  <div class="inspector-modal" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="modal-plate-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-sheet" id="modal-sheet" tabindex="-1">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badges" id="modal-badges"></div>
+          <h2 class="modal-title" id="modal-plate-title">Workload Title</h2>
+          <p class="modal-subtitle" id="modal-plate-subtitle"></p>
+        </div>
+
+        <div class="modal-header-controls">
+          <div class="plate-stepper" aria-label="Browse previous or next workload">
+            <button type="button" class="stepper-btn" id="modal-prev-btn" title="Previous workload (Left Arrow)" aria-label="Previous workload">&#9664;</button>
+            <span class="stepper-counter" id="modal-step-index">01 / 06</span>
+            <button type="button" class="stepper-btn" id="modal-next-btn" title="Next workload (Right Arrow)" aria-label="Next workload">&#9654;</button>
+          </div>
+
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close fullscreen diagram inspector" title="Close (Esc)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span class="close-esc-label">ESC</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <div class="modal-figure-shell">
+          <div class="modal-diagram-pane">
+            <div class="modal-diagram-host" id="modal-diagram-host"></div>
+          </div>
+
+          <div class="walkthrough-bar" id="modal-walkthrough-bar">
+            <div class="walkthrough-controls">
+              <div class="walkthrough-transport">
+                <button type="button" class="wt-btn wt-prev" id="modal-wt-prev" aria-label="Previous walkthrough step">&#9664; Back</button>
+                <button type="button" class="wt-btn wt-play" id="modal-wt-play" aria-pressed="false">&#9654; Play walkthrough</button>
+                <button type="button" class="wt-btn wt-next" id="modal-wt-next" aria-label="Next walkthrough step">Next &#9654;</button>
+                <div class="wt-step-pills" id="modal-wt-steps" role="tablist" aria-label="Jump to walkthrough step"></div>
+              </div>
+
+              <div class="walkthrough-speed" role="group" aria-label="Walkthrough playback speed">
+                <span class="speed-group-label">SPEED</span>
+                <div class="speed-pills" id="modal-wt-speed-pills">
+                  <button type="button" class="speed-btn" data-modal-wt-speed="0.5" aria-pressed="false">0.5&times;</button>
+                  <button type="button" class="speed-btn is-active" data-modal-wt-speed="1" aria-pressed="true">1&times;</button>
+                  <button type="button" class="speed-btn" data-modal-wt-speed="1.5" aria-pressed="false">1.5&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="walkthrough-caption" id="modal-wt-caption">
+              <span class="wt-step-badge" id="modal-wt-step">OVERVIEW</span>
+              <strong class="wt-caption-title" id="modal-wt-title">Overview</strong>
+              <p class="wt-caption-text" id="modal-wt-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-datasheet" id="modal-datasheet">
+          <!-- Populated dynamically when modal opens -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMPACT TECHNICAL FOOTER & SUITE NAVIGATION
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-legend-strip" aria-label="Diagram subsystem color legend">
+        <span class="footer-legend-title">DATA-PATH PALETTE</span>
+        <div class="legend-pills">
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#2563EB"></span>GPU Compute SMs</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#7C3AED"></span>HBM3E &amp; NVLink</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#4F46E5"></span>3D HBF (UCIe)</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#0D9488"></span>SmartNIC / 800G RDMA</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#D97706"></span>CPU / DDR5 / CXL 3.1</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#059669"></span>NVMe eSSD / ZNS-FDP</span>
+        </div>
+      </div>
+
+      <div class="footer-colophon">
+        <div class="colophon-left">
+          <span class="colophon-title">AIStack</span>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <span class="colophon-meta">AI Workload Architectures &amp; Data Paths &middot; 6 Interactive Plates (A01&ndash;A06)</span>
+        </div>
+
+        <nav class="footer-suite-nav" aria-label="Suite links">
+          <a class="footer-suite-link" href="https://guymdls.github.io/">&larr; Guy Medalsi</a>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <a class="footer-suite-link" href="https://guymdls.github.io/archstack/">ArchStack</a>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <a class="footer-suite-link" href="https://guymdls.github.io/speclab/">SpecLab</a>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <a class="footer-suite-link" href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer">NVMe 3D Lab &#8599;</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-intrusive Status Toast -->
+  <div class="ai-toast" id="ai-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Classic Script Load Order (Zero Build Step · HTTP & file:// Compatible) -->
+  <script src="js/ai-data.js"></script>
+  <script src="js/diagrams/diagrams-ai.js"></script>
+  <script src="js/diagram-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
