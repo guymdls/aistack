@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="js/kit/suite-kit.css">
 </head>
 <body>
   <a class="skip-link" href="#main-workspace">Skip to AIStack workspace</a>
@@ -133,6 +134,7 @@
        ========================================================= -->
   <main id="main-workspace" class="workspace-main">
     <div class="container">
+      <div id="sk-primer-slot"></div>
 
       <!-- Empty Filter State -->
       <div class="empty-state" id="empty-state" hidden>
@@ -303,6 +305,7 @@
             <div class="ds-panel" id="ds-panel-matrix" role="tabpanel" aria-labelledby="ds-tab-matrix" hidden></div>
             <div class="ds-panel" id="ds-panel-specs" role="tabpanel" aria-labelledby="ds-tab-specs" hidden></div>
             <div class="ds-panel" id="ds-panel-refs" role="tabpanel" aria-labelledby="ds-tab-refs" hidden></div>
+            <div id="sk-continue-slot" style="padding: 0 18px 16px;"></div>
           </div>
         </article>
       </section>
@@ -486,6 +489,10 @@
   <script src="js/annotations.js"></script>
   <script src="js/diagrams/diagrams-ai.js"></script>
   <script src="js/diagram-engine.js"></script>
+  <script src="js/kit/diagrams.js"></script>
+  <script src="js/kit/glossary-data.js"></script>
+  <script src="js/kit/suite-index.js"></script>
+  <script src="js/kit/suite-kit.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
