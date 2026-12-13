@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIStack — AI Workload Architectures &amp; Data Paths</title>
-  <meta name="description" content="Interactive systems architecture explorer mapping frontier AI training, disaggregated LLM serving, RAG pipelines, billion-scale vector search, post-training RLHF/QLoRA, and checkpointing onto compute, memory, interconnect, and storage data paths.">
+  <title>AIStack — 7-Layer AI Ecosystem, Lifecycle &amp; Workload Data Paths</title>
+  <meta name="description" content="Interactive 3D cutaway and animated data-path systems explorer spanning the 7-layer AI stack, model lifecycle, hardware/software interfaces, frontier pre-training, disaggregated LLM serving, RAG pipelines, billion-scale vector search, post-training RLHF/QLoRA, and checkpointing.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230F172A'/%3E%3Cpath d='M9 22L16 8L23 22' stroke='%237C3AED' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M11.6 17.5H20.4' stroke='%23A78BFA' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8.5' r='2.3' fill='%23C4B5FD'/%3E%3Ccircle cx='9.2' cy='22' r='2.3' fill='%237C3AED'/%3E%3Ccircle cx='22.8' cy='22' r='2.3' fill='%237C3AED'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,9 +43,9 @@
             <span class="brand-text">
               <span class="brand-title-row">
                 <span class="brand-title">AIStack</span>
-                <span class="brand-badge">6 WORKLOADS</span>
+                <span class="brand-badge" id="brand-plate-badge">12 PLATES</span>
               </span>
-              <span class="brand-subtitle">AI Workload Architectures &amp; Data Paths</span>
+              <span class="brand-subtitle">7-Layer AI Ecosystem, Lifecycle &amp; Workload Data Paths</span>
             </span>
           </a>
         </div>
@@ -55,9 +55,13 @@
             <span class="suite-dot" style="--suite-color:#2563EB" aria-hidden="true"></span>
             <span>ArchStack</span>
           </a>
-          <a class="suite-nav-link" href="https://guymdls.github.io/speclab/" title="NVMe Rev 2.4 &amp; OCP HBF v0.7.0 Specification Explorer">
+          <a class="suite-nav-link" href="https://guymdls.github.io/speclab/" title="NVMe Rev 2.4, OCP HBF v0.7.0 &amp; OCP DSSD v2.7 Specification Explorer">
             <span class="suite-dot" style="--suite-color:#DC2626" aria-hidden="true"></span>
             <span>SpecLab</span>
+          </a>
+          <a class="suite-nav-link" href="https://guymdls.github.io/iopath/" title="Interactive 3D AI Workload to NAND I/O Journey Simulator">
+            <span class="suite-dot" style="--suite-color:#4F46E5" aria-hidden="true"></span>
+            <span>IOPath</span>
           </a>
           <a class="suite-nav-link" href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer" title="Interactive 3D Enterprise NVMe SSD Lab">
             <span class="suite-dot" style="--suite-color:#059669" aria-hidden="true"></span>
@@ -68,7 +72,7 @@
 
         <div class="header-right">
           <div class="browse-mode-switch" role="group" aria-label="Workspace view mode">
-            <button type="button" class="mode-btn is-active" data-browse-mode="carousel" aria-pressed="true" title="Inspect one focused AI workload diagram at a time">
+            <button type="button" class="mode-btn is-active" data-browse-mode="carousel" aria-pressed="true" title="Inspect one focused 3D cutaway or workload data-path plate at a time">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="2" y="2.8" width="12" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
                 <rect x="2" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
@@ -77,7 +81,7 @@
               </svg>
               <span>Carousel</span>
             </button>
-            <button type="button" class="mode-btn" data-browse-mode="grid" aria-pressed="false" title="Browse all AI workload plates in a 3-column card grid">
+            <button type="button" class="mode-btn" data-browse-mode="grid" aria-pressed="false" title="Browse all AIStack 3D cutaway and data-path plates in a 3-column card grid">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="2" y="2.2" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
                 <rect x="9" y="2.2" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
@@ -92,9 +96,9 @@
     </div>
 
     <!-- Row 2: Category Filter Pills & Live Technical Search -->
-    <div class="header-filter-bar" aria-label="Workload category filter and search">
+    <div class="header-filter-bar" aria-label="Plate category filter and search">
       <div class="container filter-bar-inner">
-        <div class="category-pills" id="category-filter-pills" role="tablist" aria-label="Filter AI workloads by category">
+        <div class="category-pills" id="category-filter-pills" role="tablist" aria-label="Filter AIStack plates by category">
           <!-- Populated dynamically from window.AISTACK_DATA.categories -->
         </div>
 
@@ -108,16 +112,16 @@
               type="search"
               id="workload-search"
               class="search-input"
-              placeholder="Search TP, FSDP, Prefill, KV-Cache, MoE, HBF, RAG, DiskANN, QLoRA, GRPO..."
+              placeholder="Search 7-Layer Stack, CUDA, NCCL, FSDP, KV-Cache, MoE, HBF, RAG, DiskANN, GRPO..."
               autocomplete="off"
               spellcheck="false"
-              aria-label="Search AI workload plates, bottlenecks, memory tiers, submodules, and traces"
+              aria-label="Search AIStack plates, layers, matrices, bottlenecks, memory tiers, submodules, and traces"
             >
             <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search query" hidden>&times;</button>
             <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
           </div>
 
-          <span class="result-counter" id="result-counter">6 workloads</span>
+          <span class="result-counter" id="result-counter">12 plates</span>
           <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>Reset</button>
         </div>
       </div>
@@ -132,21 +136,31 @@
 
       <!-- Empty Filter State -->
       <div class="empty-state" id="empty-state" hidden>
-        <div class="empty-state-code">0 MATCHING WORKLOADS</div>
-        <h2>No AI workload plates match your active filter</h2>
-        <p>Try searching for terms like <code>FSDP</code>, <code>KV-Cache</code>, <code>3D HBF</code>, <code>BM25</code>, <code>DiskANN</code>, <code>QLoRA</code>, <code>GRPO</code>, or <code>GDS</code>, or reset filters to view all 6 workloads.</p>
+        <div class="empty-state-code">0 MATCHING PLATES</div>
+        <h2>No AIStack plates match your active filter</h2>
+        <p>Try searching for terms like <code>FSDP</code>, <code>KV-Cache</code>, <code>3D HBF</code>, <code>CUDA</code>, <code>BM25</code>, <code>DiskANN</code>, <code>QLoRA</code>, <code>GRPO</code>, or <code>GDS</code>, or reset filters to view all plates.</p>
         <button type="button" class="primary-btn" id="empty-reset-btn">Reset All Filters</button>
       </div>
 
       <!-- =====================================================
            MODE A: CAROUSEL WORKSPACE (DEFAULT)
            ===================================================== -->
-      <section class="carousel-workspace" id="carousel-workspace" aria-label="Interactive AI workload carousel">
-        <!-- Horizontal Plate Filmstrip (A01 – A06) -->
+      <section class="carousel-workspace" id="carousel-workspace" aria-label="Interactive AIStack plate carousel">
+        <!-- Scrollable Horizontal Plate Filmstrip (A01 – A12) -->
         <div class="filmstrip-bar" id="filmstrip-bar">
-          <div class="filmstrip-track" id="filmstrip-track" role="tablist" aria-label="Select AI workload plate">
+          <button type="button" class="strip-scroll-btn" id="filmstrip-prev" aria-label="Scroll plate strip left" title="Scroll filmstrip left">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="filmstrip-track" id="filmstrip-track" role="tablist" aria-label="Select AIStack plate">
             <!-- Populated dynamically -->
           </div>
+          <button type="button" class="strip-scroll-btn" id="filmstrip-next" aria-label="Scroll plate strip right" title="Scroll filmstrip right">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
 
         <!-- Focused Active Plate Stage -->
@@ -155,18 +169,18 @@
           <header class="plate-stage-header">
             <div class="plate-header-meta">
               <div class="plate-badges-row" id="stage-badges"></div>
-              <h1 class="plate-title" id="stage-title">Loading AI Workload...</h1>
+              <h1 class="plate-title" id="stage-title">Loading AIStack Plate&hellip;</h1>
               <p class="plate-subtitle" id="stage-subtitle"></p>
             </div>
 
             <div class="plate-header-controls">
-              <div class="plate-stepper" aria-label="Navigate workload plates">
-                <button type="button" class="stepper-btn" id="stage-prev-btn" title="Previous workload (Left Arrow)" aria-label="Previous workload">
+              <div class="plate-stepper" aria-label="Navigate plates">
+                <button type="button" class="stepper-btn" id="stage-prev-btn" title="Previous plate (Left Arrow)" aria-label="Previous plate">
                   <span aria-hidden="true">&#9664;</span>
                   <span class="stepper-text">Prev</span>
                 </button>
-                <span class="stepper-counter" id="stage-counter">01 / 06</span>
-                <button type="button" class="stepper-btn" id="stage-next-btn" title="Next workload (Right Arrow)" aria-label="Next workload">
+                <span class="stepper-counter" id="stage-counter">01 / 12</span>
+                <button type="button" class="stepper-btn" id="stage-next-btn" title="Next plate (Right Arrow)" aria-label="Next plate">
                   <span class="stepper-text">Next</span>
                   <span aria-hidden="true">&#9654;</span>
                 </button>
@@ -174,19 +188,32 @@
             </div>
           </header>
 
-          <!-- Interactive SVG Architecture Diagram Frame -->
+          <!-- Dual-Visual Stage Frame: 3D Cutaway Model OR Interactive SVG Diagram -->
           <div class="stage-figure-frame" id="stage-figure-frame">
             <div class="stage-visual-toolbar">
               <div class="toolbar-left">
-                <span class="pane-tag">INTERACTIVE DATA-PATH DIAGRAM</span>
-                <span class="toolbar-hint">Click any block in the diagram to isolate &amp; trace its stage</span>
+                <span class="pane-tag" id="stage-pane-tag">INTERACTIVE DATA-PATH DIAGRAM</span>
+                <span class="toolbar-hint" id="stage-toolbar-hint">Click any block in the diagram to isolate &amp; trace its stage</span>
               </div>
 
               <div class="toolbar-right">
+                <!-- 3D Model Callout Label Toggle (shown only for 3D plates with labels) -->
+                <div class="labels-mode-control" id="stage-labels-control" role="group" aria-label="3D model callout labels" hidden>
+                  <span class="control-micro-label">LABELS</span>
+                  <div class="segmented-mini">
+                    <button type="button" class="seg-mini-btn is-active" data-label-mode="full" aria-pressed="true">On</button>
+                    <button type="button" class="seg-mini-btn" data-label-mode="pins" aria-pressed="false">Numbers</button>
+                    <button type="button" class="seg-mini-btn" data-label-mode="off" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+
+                <!-- SVG Overview Reset (shown only for SVG plates when stepped) -->
                 <button type="button" class="toolbar-ghost-btn" id="stage-reset-overview-btn" title="Return diagram to full overview" hidden>
                   Overview
                 </button>
-                <button type="button" class="expand-btn" id="stage-expand-btn" title="Expand diagram into fullscreen inspector">
+
+                <!-- Universal Fullscreen Inspector Button -->
+                <button type="button" class="expand-btn" id="stage-expand-btn" title="Expand plate into fullscreen inspector">
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9.2 6.8M2.5 13.5L6.8 9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -195,12 +222,37 @@
               </div>
             </div>
 
-            <!-- SVG Diagram Canvas -->
-            <div class="stage-diagram-pane">
+            <!-- VIEWPORT A: 16:9 3D Cutaway Model + Interactive Numbered Pins + Labeled Parts Strip -->
+            <div class="stage-3d-wrap" id="stage-3d-wrap" hidden>
+              <div class="stage-visual-body">
+                <div class="stage-art-host" id="stage-art-host">
+                  <img id="stage-art-img" src="" alt="" loading="eager" decoding="async">
+                  <div class="stage-placeholder" id="stage-art-fallback" hidden>
+                    <div class="placeholder-blueprint-grid" aria-hidden="true"></div>
+                    <div class="placeholder-card">
+                      <span class="placeholder-code" id="placeholder-code">3D CUTAWAY MODEL</span>
+                      <strong class="placeholder-title" id="placeholder-title">Illustration Pending</strong>
+                      <p class="placeholder-desc" id="placeholder-desc">The 16:9 3D cutaway model will appear here once loaded. All architectural specifications, reference matrices, and cross-links remain available below.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="labeled-parts-strip" id="stage-parts-strip" hidden>
+                <div class="parts-strip-header">
+                  <span class="parts-strip-label">LABELED PARTS</span>
+                  <span class="parts-strip-hint">Hover a chip or numbered pin to highlight &middot; Click chip to lock</span>
+                </div>
+                <div class="parts-chips-list" id="stage-parts-chips"></div>
+              </div>
+            </div>
+
+            <!-- VIEWPORT B: Interactive Animated SVG Data-Path Diagram -->
+            <div class="stage-diagram-pane" id="stage-diagram-pane">
               <div class="stage-diagram-host" id="stage-diagram-host"></div>
             </div>
 
-            <!-- Interactive Walkthrough Control Bar -->
+            <!-- Interactive SVG Walkthrough Control Bar -->
             <div class="walkthrough-bar" id="stage-walkthrough-bar">
               <div class="walkthrough-controls">
                 <div class="walkthrough-transport">
@@ -230,11 +282,14 @@
             </div>
           </div>
 
-          <!-- Clean 3-Tab Technical Datasheet Below Stage -->
+          <!-- Technical Datasheet Below Stage -->
           <div class="stage-datasheet" id="stage-datasheet">
-            <div class="ds-tab-bar" id="datasheet-tabs" role="tablist" aria-label="Workload datasheet sections">
+            <div class="ds-tab-bar" id="datasheet-tabs" role="tablist" aria-label="Plate datasheet sections">
               <button type="button" class="ds-tab is-active" role="tab" aria-selected="true" aria-controls="ds-panel-arch" id="ds-tab-arch" data-ds-tab="arch">
                 Architecture &amp; Trace
+              </button>
+              <button type="button" class="ds-tab" role="tab" aria-selected="false" aria-controls="ds-panel-matrix" id="ds-tab-matrix" data-ds-tab="matrix" hidden>
+                Reference Matrix <span class="ds-tab-badge" id="ds-matrix-count">0</span>
               </button>
               <button type="button" class="ds-tab" role="tab" aria-selected="false" aria-controls="ds-panel-specs" id="ds-tab-specs" data-ds-tab="specs">
                 Bottlenecks &amp; Specs
@@ -245,6 +300,7 @@
             </div>
 
             <div class="ds-panel" id="ds-panel-arch" role="tabpanel" aria-labelledby="ds-tab-arch"></div>
+            <div class="ds-panel" id="ds-panel-matrix" role="tabpanel" aria-labelledby="ds-tab-matrix" hidden></div>
             <div class="ds-panel" id="ds-panel-specs" role="tabpanel" aria-labelledby="ds-tab-specs" hidden></div>
             <div class="ds-panel" id="ds-panel-refs" role="tabpanel" aria-labelledby="ds-tab-refs" hidden></div>
           </div>
@@ -254,13 +310,13 @@
       <!-- =====================================================
            MODE B: COMPACT 3-COLUMN CARD GRID WORKSPACE
            ===================================================== -->
-      <section class="grid-workspace" id="grid-workspace" aria-label="AI workload card deck" hidden>
+      <section class="grid-workspace" id="grid-workspace" aria-label="AIStack card deck" hidden>
         <div class="grid-deck-header" id="grid-deck-header">
           <div class="grid-deck-title-wrap">
-            <span class="grid-deck-kicker" id="grid-deck-kicker">ALL WORKLOADS</span>
-            <h1 class="grid-deck-title" id="grid-deck-title">AI Workload Architectures &amp; Data Paths</h1>
+            <span class="grid-deck-kicker" id="grid-deck-kicker">ALL PLATES</span>
+            <h1 class="grid-deck-title" id="grid-deck-title">7-Layer AI Ecosystem, Lifecycle &amp; Workload Data Paths</h1>
           </div>
-          <span class="grid-deck-count" id="grid-deck-count">6 interactive plates</span>
+          <span class="grid-deck-count" id="grid-deck-count">12 interactive plates</span>
         </div>
 
         <div class="summary-cards-grid" id="card-grid-container">
@@ -272,7 +328,7 @@
   </main>
 
   <!-- =========================================================
-       FULLSCREEN DIAGRAM INSPECTOR MODAL
+       FULLSCREEN DUAL INSPECTOR MODAL (3D CUTAWAY + SVG DIAGRAM)
        ========================================================= -->
   <div class="inspector-modal" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="modal-plate-title" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
@@ -280,18 +336,18 @@
       <div class="modal-header">
         <div class="modal-title-group">
           <div class="modal-badges" id="modal-badges"></div>
-          <h2 class="modal-title" id="modal-plate-title">Workload Title</h2>
+          <h2 class="modal-title" id="modal-plate-title">Plate Title</h2>
           <p class="modal-subtitle" id="modal-plate-subtitle"></p>
         </div>
 
         <div class="modal-header-controls">
-          <div class="plate-stepper" aria-label="Browse previous or next workload">
-            <button type="button" class="stepper-btn" id="modal-prev-btn" title="Previous workload (Left Arrow)" aria-label="Previous workload">&#9664;</button>
-            <span class="stepper-counter" id="modal-step-index">01 / 06</span>
-            <button type="button" class="stepper-btn" id="modal-next-btn" title="Next workload (Right Arrow)" aria-label="Next workload">&#9654;</button>
+          <div class="plate-stepper" aria-label="Browse previous or next plate">
+            <button type="button" class="stepper-btn" id="modal-prev-btn" title="Previous plate (Left Arrow)" aria-label="Previous plate">&#9664;</button>
+            <span class="stepper-counter" id="modal-step-index">01 / 12</span>
+            <button type="button" class="stepper-btn" id="modal-next-btn" title="Next plate (Right Arrow)" aria-label="Next plate">&#9654;</button>
           </div>
 
-          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close fullscreen diagram inspector" title="Close (Esc)">
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close fullscreen inspector" title="Close (Esc)">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
@@ -302,7 +358,49 @@
 
       <div class="modal-body" id="modal-body">
         <div class="modal-figure-shell">
-          <div class="modal-diagram-pane">
+          <!-- Modal Visual Toolbar (Mode Tag + 3D Labels Toggle) -->
+          <div class="stage-visual-toolbar" id="modal-visual-toolbar">
+            <div class="toolbar-left">
+              <span class="pane-tag" id="modal-pane-tag">3D CUTAWAY MODEL</span>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="labels-mode-control" id="modal-labels-control" role="group" aria-label="Fullscreen overlay labels" hidden>
+                <span class="control-micro-label">LABELS</span>
+                <div class="segmented-mini">
+                  <button type="button" class="seg-mini-btn is-active" data-label-mode="full" aria-pressed="true">On</button>
+                  <button type="button" class="seg-mini-btn" data-label-mode="pins" aria-pressed="false">Numbers</button>
+                  <button type="button" class="seg-mini-btn" data-label-mode="off" aria-pressed="false">Off</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal 3D Cutaway Viewport -->
+          <div class="modal-3d-wrap" id="modal-3d-wrap" hidden>
+            <div class="modal-art-host" id="modal-art-host">
+              <img id="modal-art-img" src="" alt="" loading="eager" decoding="async">
+              <div class="stage-placeholder" id="modal-art-fallback" hidden>
+                <div class="placeholder-blueprint-grid" aria-hidden="true"></div>
+                <div class="placeholder-card">
+                  <span class="placeholder-code">3D CUTAWAY MODEL</span>
+                  <strong class="placeholder-title" id="modal-fallback-title">Illustration Pending</strong>
+                  <p class="placeholder-desc">Image asset is not yet available for this plate.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="labeled-parts-strip" id="modal-parts-strip" hidden>
+              <div class="parts-strip-header">
+                <span class="parts-strip-label">LABELED PARTS</span>
+                <span class="parts-strip-hint">Hover a chip or numbered pin to highlight &middot; Click chip to lock &middot; Use &larr; / &rarr; to step plates</span>
+              </div>
+              <div class="parts-chips-list" id="modal-parts-chips"></div>
+            </div>
+          </div>
+
+          <!-- Modal SVG Diagram Viewport -->
+          <div class="modal-diagram-pane" id="modal-diagram-pane">
             <div class="modal-diagram-host" id="modal-diagram-host"></div>
           </div>
 
@@ -345,7 +443,7 @@
        ========================================================= -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-legend-strip" aria-label="Diagram subsystem color legend">
+      <div class="footer-legend-strip" aria-label="Subsystem color legend">
         <span class="footer-legend-title">DATA-PATH PALETTE</span>
         <div class="legend-pills">
           <span class="legend-chip"><span class="legend-dot" style="--swatch:#2563EB"></span>GPU Compute SMs</span>
@@ -361,7 +459,7 @@
         <div class="colophon-left">
           <span class="colophon-title">AIStack</span>
           <span class="colophon-sep" aria-hidden="true">&middot;</span>
-          <span class="colophon-meta">AI Workload Architectures &amp; Data Paths &middot; 6 Interactive Plates (A01&ndash;A06)</span>
+          <span class="colophon-meta" id="footer-plate-meta">7-Layer AI Ecosystem, Lifecycle &amp; Workload Data Paths &middot; 12 Interactive Plates (A01&ndash;A12)</span>
         </div>
 
         <nav class="footer-suite-nav" aria-label="Suite links">
@@ -370,6 +468,8 @@
           <a class="footer-suite-link" href="https://guymdls.github.io/archstack/">ArchStack</a>
           <span class="colophon-sep" aria-hidden="true">&middot;</span>
           <a class="footer-suite-link" href="https://guymdls.github.io/speclab/">SpecLab</a>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <a class="footer-suite-link" href="https://guymdls.github.io/iopath/">IOPath</a>
           <span class="colophon-sep" aria-hidden="true">&middot;</span>
           <a class="footer-suite-link" href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer">NVMe 3D Lab &#8599;</a>
         </nav>
@@ -382,6 +482,8 @@
 
   <!-- Classic Script Load Order (Zero Build Step · HTTP & file:// Compatible) -->
   <script src="js/ai-data.js"></script>
+  <script src="js/labels/labels-ai.js"></script>
+  <script src="js/annotations.js"></script>
   <script src="js/diagrams/diagrams-ai.js"></script>
   <script src="js/diagram-engine.js"></script>
   <script src="js/app.js"></script>

@@ -1,6 +1,7 @@
 /* ==========================================================================
-   AIStack — AI Workload Architectures & Data Paths
-   Standalone Plate Catalog (A01 – A06) · Classic Browser Script
+   AIStack — AI Ecosystem Stack, Lifecycle & Workload Data Paths
+   Standalone Plate Catalog (A01 – A12) · Classic Browser Script
+   6 3D Architectural Cutaway Plates (A01–A06) + 6 Interactive SVG Plates (A07–A12)
    Zero ES modules · Works cleanly over HTTP/HTTPS and file://
    ========================================================================== */
 
@@ -8,18 +9,20 @@
   'use strict';
 
   var ARCHSTACK_BASE = 'https://guymdls.github.io/archstack/?plate=';
+  var IOPATH_BASE = 'https://guymdls.github.io/iopath/?s=';
 
   window.AISTACK_DATA = {
     meta: {
       name: 'AIStack',
-      subtitle: 'AI Workload Architectures & Data Paths',
-      version: '1.0',
+      subtitle: 'AI Ecosystem Stack, Lifecycle & Workload Data Paths',
+      version: '2.0',
       accent: '#7C3AED',
       accentHover: '#6D28D9',
       accentSoft: '#F5F3FF',
       suiteLinks: [
         { label: 'Guy Medalsi', href: 'https://guymdls.github.io/', back: true },
         { label: 'ArchStack', href: 'https://guymdls.github.io/archstack/' },
+        { label: 'IOPath', href: 'https://guymdls.github.io/iopath/' },
         { label: 'SpecLab', href: 'https://guymdls.github.io/speclab/' },
         { label: 'NVMe 3D Lab', href: 'https://guymdls.github.io/ssd-3d/' }
       ]
@@ -31,15 +34,23 @@
         code: 'ALL',
         name: 'All Workloads',
         shortName: 'All Workloads',
-        description: 'End-to-end hardware, memory, interconnect, and storage stress profiles across frontier AI training, inference, retrieval, and persistence pipelines.',
+        description: 'Complete 7-layer AI ecosystem stack, 6-phase lifecycle, core data flows, and interactive hardware stress profiles across training, inference, retrieval, and persistence.',
         color: '#7C3AED'
+      },
+      {
+        id: 'ecosystem',
+        code: 'STACK',
+        name: '7-Layer Stack & Lifecycle',
+        shortName: 'Stack & Lifecycle',
+        description: 'End-to-end 7-layer AI systems architecture, 6-phase model lifecycle flywheel, CUDA/PyTorch cluster execution, and MLPerf benchmarking & observability.',
+        color: '#6D28D9'
       },
       {
         id: 'training',
         code: 'TRAIN',
         name: 'Training & Post-Training',
         shortName: 'Training & Post-Training',
-        description: 'Distributed 4D pre-training, parameter-efficient QLoRA adaptation, RLHF / GRPO reasoning loops, and multimodal data/checkpoint pipelines.',
+        description: 'Distributed 4D pre-training, async checkpoint-to-storage loops, parameter-efficient QLoRA adaptation, RLHF / GRPO reasoning loops, and multimodal data pipelines.',
         color: '#7C3AED'
       },
       {
@@ -47,7 +58,7 @@
         code: 'INFER',
         name: 'Inference & Serving',
         shortName: 'Inference & Serving',
-        description: 'Disaggregated compute-bound prefill vs memory-bandwidth-bound decode, PagedAttention KV-cache tiering, and sparse MoE expert routing.',
+        description: 'Prompt-to-token serving paths with vLLM, SGLang, Dynamo, disaggregated compute-bound prefill vs memory-bandwidth-bound decode, and PagedAttention KV-cache tiering.',
         color: '#4F46E5'
       },
       {
@@ -62,17 +73,946 @@
 
     plates: [
       /* --------------------------------------------------------------------
-         A01 — Frontier Distributed Pre-Training
+         A01 — The 7-Layer Modern AI Stack & Cross-Cutting MLPerf / Telemetry Rail
+         -------------------------------------------------------------------- */
+      {
+        id: 'ai-7layer-stack',
+        number: 'A01',
+        categoryId: 'ecosystem',
+        category: '7-Layer Modern AI Architecture & 5-Term Map',
+        acronym: '7-LAYER STACK',
+        shortName: '7-Layer Stack',
+        title: 'The 7-Layer Modern AI Stack & Cross-Cutting MLPerf / Telemetry Rail',
+        subtitle: 'Bottom-to-Top Blueprint Mapping Hardware (L1) Through Kernels, Orchestration, Storage/Checkpoints, PyTorch, vLLM Serving & Agents (L7) Alongside MLPerf Auditing',
+        visualType: '3d',
+        imagePath: 'assets/images/ai-01-7layer-stack.png',
+        aliases: [
+          '7-Layer AI Stack', 'AI Ecosystem', 'Modern AI Stack', 'CUDA', 'ROCm', 'XLA', 'cuBLAS',
+          'cuDNN', 'CUTLASS', 'FlashAttention', 'FlashInfer', 'Transformer Engine', 'Triton',
+          'NCCL', 'RCCL', 'NVSHMEM', 'RDMA', 'GDS', 'SPDK', 'Slurm', 'Kubernetes', 'DRA',
+          'GPU Operator', 'Kueue', 'Ray', 'KubeRay', 'Lustre', 'WEKA', 'VAST', 'GPFS', 'S3',
+          'GCS', 'Spark', 'Ray Data', 'Airflow', 'Dagster', 'tiktoken', 'SentencePiece',
+          'PyTorch DCP', 'Orbax', 'safetensors', 'GGUF', 'HF Hub', 'MLflow', 'Milvus', 'Qdrant',
+          'pgvector', 'FAISS', 'DiskANN', 'PyTorch', 'libtorch', 'ATen', 'torch.compile', 'FSDP2',
+          'DTensor', 'JAX', 'Megatron-LM', 'DeepSpeed', 'TorchTitan', 'PEFT', 'LoRA', 'TRL',
+          'Axolotl', 'VeRL', 'OpenRLHF', 'AWQ', 'GPTQ', 'FP8', 'NVFP4', 'MXFP4', 'ONNX Runtime',
+          'AOTInductor', 'vLLM', 'PagedAttention', 'SGLang', 'RadixAttention', 'TensorRT-LLM',
+          'llama.cpp', 'Ollama', 'LMCache', 'Mooncake', 'NIXL', 'NVIDIA Dynamo', 'llm-d',
+          'KServe', 'LangGraph', 'LlamaIndex', 'CrewAI', 'GitHub Copilot SDK', 'MCP', 'Outlines',
+          'xGrammar', 'NeMo Guardrails', 'LiteLLM', 'Envoy AI Gateway', 'MLPerf', 'lm-eval-harness',
+          'SWE-bench', 'AILuminate', 'Nsight', 'DCGM', 'Prometheus', 'Grafana', 'W&B', 'OpenTelemetry'
+        ],
+        accentColor: '#6D28D9',
+        keyMetrics: [
+          { label: 'Architecture Span', value: '7 Vertical Layers + Cross-Cutting Rail' },
+          { label: '5 Anchor Pillars', value: 'CUDA · PyTorch · Checkpoints · vLLM · MLPerf' },
+          { label: 'Hardware Foundation', value: 'HBM/HBF/CXL · NVLink/UALink · 800G IB/RoCEv2' }
+        ],
+        whatItDoes: 'Modern frontier AI operates as a tightly coupled seven-layer systems hierarchy bounded on the side by a continuous benchmarking and observability rail. At Layer 1 (`L1`), physical compute (`NVIDIA Hopper`/`Blackwell`/`Rubin`, `AMD MI300X`/`MI350`, `Google TPU`, `AWS Trainium`), tiered memory (`HBM`, `DRAM`, `CXL`, `HBF`), `NVMe eSSD` / `NVMe-oF` flash pools, scale-up fabrics (`NVLink`, `NVSwitch`, `UALink`), and scale-out networks (`InfiniBand`, `RoCEv2`) set raw physical ceilings. Layer 2 (`L2`) translates bare hardware into programmable execution via `CUDA`, `ROCm`, and `XLA` runtimes, fused math/attention kernels (`cuBLAS`, `cuDNN`, `CUTLASS`, `FlashAttention`, `FlashInfer`, `Transformer Engine`, `Triton`), collective libraries (`NCCL`, `RCCL`, `NVSHMEM`), and CPU-bypass I/O (`RDMA`, `GDS`, `SPDK`). Layer 3 (`L3`) schedules GPU pods using `Slurm`, `Kubernetes` with `DRA`, `GPU Operator`, and `Kueue` gang scheduling, or `Ray` / `KubeRay`. Layer 4 (`L4`) anchors data, checkpoints, and registries across `Lustre`, `WEKA`, `VAST`, `GPFS`, `S3`, `GCS`, ETL engines (`Spark`, `Ray Data`, `Airflow`, `Dagster`), tokenizers (`tiktoken`, `SentencePiece`), checkpoint formats (`PyTorch DCP`, `Orbax`, `safetensors`, `GGUF`), registries (`HF Hub`, `MLflow`), and vector stores (`Milvus`, `Qdrant`, `pgvector`, `FAISS`, `DiskANN`). Layer 5 (`L5`) authors and trains models in `PyTorch` (`libtorch`, `ATen`, `torch.compile`, `FSDP2`, `DTensor`), `JAX`, `Megatron-LM`, `DeepSpeed`, `TorchTitan`, post-training stacks (`PEFT`, `LoRA`, `TRL`, `Axolotl`, `VeRL`, `OpenRLHF`), and quantization/export toolchains (`AWQ`, `GPTQ`, `FP8`, `NVFP4`, `MXFP4`, `ONNX Runtime`, `AOTInductor`). Layer 6 (`L6`) serves tokens at low latency via `vLLM` `PagedAttention`, `SGLang` `RadixAttention`, `TensorRT-LLM`, `llama.cpp` / `Ollama`, tiered KV fabrics (`LMCache`, `Mooncake`, `NIXL`), and distributed routers (`NVIDIA Dynamo`, `llm-d`, `KServe`, `Triton`). Layer 7 (`L7`) wraps models into agentic products using `LangGraph`, `LlamaIndex`, `CrewAI`, `GitHub Copilot SDK`, `MCP`, constrained decoding (`Outlines`, `xGrammar`), `NeMo Guardrails`, and `LiteLLM` / `Envoy AI Gateway`. Cutting vertically across all seven layers, the Verification & Telemetry Rail audits end-to-end throughput via `MLPerf` (`Training v6.1`, `Inference`, `Storage v3.0`), capability/safety harnesses (`lm-eval-harness`, `SWE-bench`, `AILuminate`), and profilers (`Nsight`, `DCGM`, `Prometheus`, `Grafana`, `W&B`, `OpenTelemetry`).',
+        example: 'An enterprise AI platform deploys a 2,048-GPU Blackwell cluster orchestrated by `Kubernetes` (`DRA` + `Kueue` gang scheduling) for serving and `Slurm` for pre-training (`L3`). Training jobs authored in `PyTorch` `FSDP2` + `TorchTitan` (`L5`) compile into `Triton`, `FlashAttention`, and `Transformer Engine` `NVFP4`/`FP8` `CUDA` kernels (`L2`) running across `NVLink`/`NVSwitch` and 800G `InfiniBand` (`L1`), while streaming `Ray Data` shards and persisting async `PyTorch DCP` checkpoints to `WEKA`/`VAST` NVMe flash (`L4`). Once validated by `lm-eval-harness` and `SWE-bench`, weights export to `safetensors` in `MLflow`/`HF Hub`, deploy onto `vLLM` + `NVIDIA Dynamo` (`L6`) with `LMCache`/`NIXL` KV tiering, power `LangGraph` + `MCP` coding agents behind `Envoy AI Gateway` (`L7`), and undergo quarterly `MLPerf` Training v6.1, Inference, and Storage v3.0 regression audits monitored in `DCGM`, `Prometheus`, `Grafana`, and `OpenTelemetry`.',
+        rationale: 'A seven-tier exploded 3D cutaway tower with an adjacent vertical MLPerf and telemetry rail visually anchors how the five flagship terms (CUDA, PyTorch, Checkpoints, vLLM, and MLPerf) occupy distinct layers rather than competing as interchangeable tools.',
+        fields: [
+          'Parallel & AI Computing',
+          'Systems Software',
+          'Storage Systems',
+          'Computer Architecture'
+        ],
+        specs: [
+          { label: 'Bottom-to-Top Layers', value: 'L1 Hardware → L2 Kernels → L3 Orchestration → L4 Data/Ckpt → L5 Train → L6 Serve → L7 Apps' },
+          { label: '5-Term Anchor Mapping', value: 'CUDA (L2) · Checkpoints (L4) · PyTorch (L5) · vLLM (L6) · MLPerf (Cross-Cutting Rail)' },
+          { label: 'Memory & Storage Span', value: 'HBM / DRAM / CXL / HBF ↔ NVMe eSSD / NVMe-oF (Lustre, WEKA, VAST, GPFS, S3)' },
+          { label: 'Verification & Telemetry', value: 'MLPerf (Train v6.1 / Infer / Storage v3.0) · Nsight · DCGM · Prometheus · OpenTelemetry' }
+        ],
+        referenceTable: {
+          title: '7-Layer Modern AI Stack & 5-Term Anchor Mapping (CUDA, PyTorch, Checkpoints, vLLM & MLPerf)',
+          columns: ['Layer / Role', 'Anchor Technologies', 'Lifecycle Phase', 'Primary System Responsibility'],
+          rows: [
+            [
+              'L1 · Physical Hardware',
+              'Hopper/Blackwell/Rubin, MI300X/MI350, TPU, Trainium, HBM/DRAM/CXL/HBF, NVMe eSSD/NVMe-oF, NVLink/NVSwitch/UALink, IB/RoCEv2',
+              'All Phases (1–6)',
+              'Provides raw Tensor FLOPS, HBM bandwidth, coherent/flash capacity, and low-latency scale-up and scale-out fabrics.'
+            ],
+            [
+              'L2 · Execution, Kernels & Comms (CUDA Anchor)',
+              '`CUDA`, `ROCm`, `XLA`, `cuBLAS`/`cuDNN`/`CUTLASS`, `FlashAttention`/`FlashInfer`, `Transformer Engine`, `Triton`, `NCCL`/`RCCL`/`NVSHMEM`, `RDMA`/`GDS`/`SPDK`',
+              'Phases 2, 3, 5 (Train & Serve)',
+              'Compiles tensor math into fused GPU kernels, executes multi-GPU collectives, and moves data via CPU-bypass RDMA/GDS.'
+            ],
+            [
+              'L3 · Cluster Orchestration',
+              '`Slurm`, `Kubernetes` (`DRA`, `GPU Operator`, `Kueue` gang scheduling), `Ray` / `KubeRay`',
+              'Phases 1–5',
+              'Allocates topology-aware GPU islands, enforces all-or-nothing gang scheduling, and automates failover and autoscaling.'
+            ],
+            [
+              'L4 · Data, Checkpoints & Registries (Checkpoints Anchor)',
+              '`Lustre`/`WEKA`/`VAST`/`GPFS`, `S3`/`GCS`, `Spark`/`Ray Data`/`Airflow`/`Dagster`, `tiktoken`/`SentencePiece`, `PyTorch DCP`/`Orbax`, `safetensors`/`GGUF`, `HF Hub`/`MLflow`, `Milvus`/`Qdrant`/`pgvector`/`FAISS`/`DiskANN`',
+              'Phases 1, 2, 4, 5 (Bridge)',
+              'Feeds tokenized datasets, snapshots fault-tolerant training state, stores immutable serving weights, and serves vector indexes.'
+            ],
+            [
+              'L5 · Training & Post-Training (PyTorch Anchor)',
+              '`PyTorch` (`libtorch`/`ATen`/`torch.compile`/`FSDP2`/`DTensor`), `JAX`, `Megatron-LM`/`DeepSpeed`/`TorchTitan`, `PEFT`/`LoRA`/`TRL`/`Axolotl`/`VeRL`/`OpenRLHF`, `AWQ`/`GPTQ`/`FP8`/`NVFP4`/`MXFP4`, `ONNX Runtime`/`AOTInductor`',
+              'Phases 2, 3, 4',
+              'Defines model graphs, orchestrates distributed 4D training and RL alignment, and quantizes weights for deployment.'
+            ],
+            [
+              'L6 · Inference Engines & Serving (vLLM Anchor)',
+              '`vLLM` `PagedAttention`, `SGLang` `RadixAttention`, `TensorRT-LLM`, `llama.cpp`/`Ollama`, `LMCache`/`Mooncake`/`NIXL`, `NVIDIA Dynamo`/`llm-d`/`KServe`/`Triton`',
+              'Phases 3 (Rollouts) & 5 (Prod)',
+              'Schedules continuous batches, manages virtualized and tiered KV-caches, and disaggregates Prefill and Decode pools.'
+            ],
+            [
+              'L7 · Apps, RAG, Agents & Gateways',
+              '`LangGraph`, `LlamaIndex`, `CrewAI`, `GitHub Copilot SDK`, `MCP`, `Outlines`/`xGrammar`, `NeMo Guardrails`, `LiteLLM`/`Envoy AI Gateway`',
+              'Phase 5 & 6 (Production)',
+              'Connects LLMs to tools, memory, structured schemas, policy guardrails, and multi-model enterprise routing.'
+            ],
+            [
+              'Cross-Cutting Rail · Benchmarking & Telemetry (MLPerf Anchor)',
+              '`MLPerf` (`Training v6.1`, `Inference`, `Storage v3.0`), `lm-eval-harness`, `SWE-bench`, `AILuminate`, `Nsight`, `DCGM`, `Prometheus`/`Grafana`, `W&B`, `OpenTelemetry`',
+              'All Phases (1–6 Flywheel)',
+              'Audits end-to-end hardware/software throughput, validates model quality and safety, and exposes GPU/storage bottlenecks.'
+            ]
+          ]
+        },
+        submodules: [
+          {
+            name: 'L1–L2 Hardware & Kernel Runtime (CUDA)',
+            role: 'Hopper/Blackwell/MI350/TPU hardware paired with CUDA/ROCm/XLA, FlashAttention/FlashInfer, Transformer Engine, NCCL, and GDS/RDMA',
+            color: '#059669'
+          },
+          {
+            name: 'L3 Topology-Aware Orchestration',
+            role: 'Slurm, Kubernetes (DRA, GPU Operator, Kueue gang scheduling), and Ray/KubeRay coordinating multi-node GPU allocation',
+            color: '#0284C7'
+          },
+          {
+            name: 'L4 Data, Checkpoints & Vector Tier',
+            role: 'Lustre/WEKA/VAST/GPFS/S3 storage, PyTorch DCP/Orbax async snapshots, safetensors/GGUF registries, and Milvus/Qdrant/DiskANN',
+            color: '#D97706'
+          },
+          {
+            name: 'L5 Training & Compression Frameworks (PyTorch)',
+            role: 'PyTorch FSDP2/DTensor/torch.compile, JAX, Megatron-LM, DeepSpeed, TorchTitan, VeRL/OpenRLHF, and FP8/NVFP4/MXFP4 quantization',
+            color: '#7C3AED'
+          },
+          {
+            name: 'L6–L7 Serving Engines (vLLM) & Agent Gateways',
+            role: 'vLLM, SGLang, TensorRT-LLM, Dynamo/llm-d, LMCache/NIXL KV tiering feeding LangGraph, LlamaIndex, MCP, Outlines, and Envoy AI Gateway',
+            color: '#4F46E5'
+          },
+          {
+            name: 'Cross-Cutting MLPerf & Observability Rail',
+            role: 'MLPerf Training v6.1, Inference, and Storage v3.0 suites alongside lm-eval-harness, SWE-bench, AILuminate, Nsight, DCGM, and OpenTelemetry',
+            color: '#DC2626'
+          }
+        ],
+        connections: [
+          {
+            targetId: 'ai-lifecycle-phases',
+            relation: 'Maps how all seven layers activate sequentially and cyclically across the 6-phase production AI lifecycle'
+          },
+          {
+            targetId: 'ai-cuda-pytorch-cluster',
+            relation: 'Zooms into Layers 1–3 and Layer 5 where Slurm/K8s, PyTorch, CUDA kernels, and NCCL collectives execute'
+          },
+          {
+            targetId: 'ai-checkpoint-storage-loop',
+            relation: 'Details Core Data Flow 1 bridging Layer 4 parallel storage, PyTorch DCP/Orbax checkpoints, and safetensors'
+          },
+          {
+            targetId: 'ai-vllm-serving-path',
+            relation: 'Details Core Data Flow 2 tracing prompts through Layer 7 gateways and Layer 6 vLLM/Dynamo serving pools'
+          },
+          {
+            targetId: 'ai-mlperf-observability',
+            relation: 'Details Core Data Flow 3 showing how the cross-cutting MLPerf and telemetry rail audits every layer'
+          },
+          {
+            targetId: 'gpu-internals',
+            targetNumber: '#12',
+            targetAcronym: 'GPU',
+            targetTitle: 'GPU Internals — Massively Parallel Compute & Tensor Architecture',
+            relation: 'Inspects the L1 Streaming Multiprocessor, Tensor Core, and warp-scheduler hardware beneath CUDA and Triton kernels',
+            externalUrl: ARCHSTACK_BASE + 'gpu-internals',
+            externalApp: 'ArchStack',
+            accentColor: '#2563EB'
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------
+         A02 — The 6-Phase End-to-End AI Lifecycle & Production Flywheel
+         -------------------------------------------------------------------- */
+      {
+        id: 'ai-lifecycle-phases',
+        number: 'A02',
+        categoryId: 'ecosystem',
+        category: 'End-to-End Model Lifecycle & Flywheel',
+        acronym: '6-PHASE LIFECYCLE',
+        shortName: '6-Phase Lifecycle',
+        title: 'The 6-Phase End-to-End AI Lifecycle & Production Flywheel',
+        subtitle: 'From Petabyte Tokenization & Multi-Week Pre-Training Through Hybrid RL Alignment, Quantized Export, Disaggregated Serving & MLPerf Telemetry Feedback',
+        visualType: '3d',
+        imagePath: 'assets/images/ai-02-lifecycle-phases.png',
+        aliases: [
+          'AI Lifecycle', '6-Phase Lifecycle', 'Data Curation', 'Tokenization', 'Pre-Training',
+          'Post-Training', 'Alignment', 'SFT', 'LoRA', 'RLHF', 'GRPO', 'Rollouts',
+          'Compression', 'Quantization', 'Export', 'Registry', 'BF16', 'FP8', 'NVFP4', 'INT4',
+          'safetensors', 'HF Hub', 'MLflow', 'Production Serving', 'Prefill', 'Decode', 'TTFT',
+          'TPOT', 'Dynamo', 'llm-d', 'vLLM', 'SGLang', 'TensorRT-LLM', 'MLPerf', 'Data Flywheel'
+        ],
+        accentColor: '#7C3AED',
+        keyMetrics: [
+          { label: 'Operational Span', value: '6 Closed-Loop Phases + Data Flywheel' },
+          { label: 'Phase 3 Dual Engine', value: 'vLLM/SGLang Rollouts ↔ PyTorch/Megatron Policy' },
+          { label: 'Serving Split', value: 'Prefill (TTFT Compute) vs Decode (TPOT HBM BW)' }
+        ],
+        whatItDoes: 'Shipping a frontier AI model is a six-phase closed-loop engineering loop rather than a one-way training script. Phase 1 (Data Curation & Tokenization) deduplicates and filters petabytes of web, code, and multimodal corpora on CPU/ETL clusters using `Spark`, `Ray Data`, `Airflow`/`Dagster`, and `tiktoken`/`SentencePiece`, packing immutable sharded binary datasets. Phase 2 (Pre-Training) runs multi-week distributed jobs in `PyTorch` + `Megatron-LM` / `FSDP2` over `CUDA` and `NCCL`, periodically dumping terabyte asynchronous Checkpoints via `PyTorch DCP` or `Orbax` to survive frequent cluster faults. Phase 3 (Post-Training & Alignment) adapts base models via SFT/`LoRA` and reinforcement learning (`RLHF`/`GRPO`), forming a critical architectural bridge where inference engines (`vLLM`/`SGLang`) run side-by-side with training engines (`PyTorch`/`Megatron` via `VeRL`/`OpenRLHF`/`TRL`) so rollouts feed verifiers/reward models and rapid policy updates. Phase 4 (Compression, Export & Registry) strips multi-terabyte AdamW optimizer states, quantizes weights from `BF16` down to `FP8`, `NVFP4`, or `INT4` (`AWQ`/`GPTQ`), serializes clean zero-copy `safetensors` artifacts, gates releases on `lm-eval-harness`/`SWE-bench`/`AILuminate`, and pushes versioned bundles to `HF Hub` or `MLflow`. Phase 5 (Production Serving) uses `Kubernetes` + `NVIDIA Dynamo` or `llm-d` to pull registered checkpoints onto `vLLM`, `SGLang`, or `TensorRT-LLM`, splitting traffic across compute-bound Prefill (`TTFT`) and memory-bandwidth-bound Decode (`TPOT`) GPU pools. Phase 6 (Monitoring, `MLPerf` Benchmarking & Data Flywheel) captures live latency/quality telemetry, audits infrastructure against `MLPerf`, and routes edge-case failures and human feedback straight back into Phases 1 and 3.',
+        example: 'A frontier coding model team ingests 18 TB of raw repositories and documentation in Phase 1, producing 12T tokenized `tiktoken` shards on `Lustre`/`S3`. Phase 2 pre-trains across 4,096 GPUs for 28 days, capturing async `PyTorch DCP` checkpoints every 20 minutes. In Phase 3, `VeRL` coordinates 512 `vLLM` rollout GPUs generating unit-tested code trajectories alongside 256 `Megatron-LM` policy GPUs executing `GRPO` updates. Phase 4 strips 6 TB of optimizer state, calibrates `NVFP4`/`FP8` weights (cutting footprint 3.4×), clears `SWE-bench` and `AILuminate` gates, and publishes `safetensors` to `MLflow`. Phase 5 deploys disaggregated Prefill/Decode pools via `Kubernetes` + `llm-d`, hitting 75 ms `TTFT` and 9 ms `TPOT`; Phase 6 `OpenTelemetry` traces harvest hard debugging sessions back into Phase 1 curation and Phase 3 RL verifiers for the next monthly release.',
+        rationale: 'A circular six-station 3D architectural stage makes the handoffs between offline training, the hybrid Phase 3 rollout-plus-learner bridge, immutable checkpoint export, disaggregated serving, and the returning production flywheel immediately legible.',
+        fields: [
+          'Parallel & AI Computing',
+          'Systems Software',
+          'Storage Systems',
+          'High-Performance Networking'
+        ],
+        specs: [
+          { label: 'Phases 1–2 (Foundation)', value: 'PB Deduplication & BPE Shards → Multi-Week PyTorch/Megatron Pre-Training + Async Ckpts' },
+          { label: 'Phase 3 (Hybrid Bridge)', value: 'SFT/LoRA + GRPO/RLHF Co-Running vLLM/SGLang Rollouts + PyTorch/Megatron Learners' },
+          { label: 'Phases 4–5 (Release & Serve)', value: 'Optimizer Strip + BF16→FP8/NVFP4/INT4 safetensors → K8s/Dynamo/llm-d Prefill & Decode' },
+          { label: 'Phase 6 (Flywheel Closure)', value: 'Live Telemetry + MLPerf Audits + Hard-Case Harvesting Feeding Back Into Phases 1 & 3' }
+        ],
+        referenceTable: {
+          title: 'The 6 End-to-End AI Lifecycle Phases & Operational Handoffs',
+          columns: ['Phase', 'Primary Stack Tools', 'Dominant Hardware Regime', 'Output Artifact / Metric'],
+          rows: [
+            [
+              'Phase 1 · Data Curation & Tokenization',
+              '`Spark`, `Ray Data`, `Airflow`, `Dagster`, `tiktoken`, `SentencePiece`, `Lustre`/`S3`',
+              'CPU SIMD / Memory / Sequential Storage I/O',
+              'Deduplicated, tokenized sharded binary packs (TB–PB)'
+            ],
+            [
+              'Phase 2 · Pre-Training',
+              '`PyTorch`, `Megatron-LM`, `FSDP2`, `CUDA`, `NCCL`, `PyTorch DCP`, `Orbax`',
+              'Tensor Core FLOPS + NVLink/IB + Async Burst Storage',
+              'Base foundation weights + periodic TB async checkpoints (`MFU`)'
+            ],
+            [
+              'Phase 3 · Post-Training & Alignment',
+              '`PEFT`/`LoRA`, `TRL`, `Axolotl`, `VeRL`/`OpenRLHF`, `vLLM`/`SGLang` + `PyTorch`/`Megatron`',
+              'Hybrid: Decode-Bound Rollouts + CPU Verifiers + RDMA Weight Sync',
+              'Aligned instruction/reasoning policy weights (Pass@K, Reward)'
+            ],
+            [
+              'Phase 4 · Compression, Export & Registry',
+              '`AWQ`, `GPTQ`, `FP8`/`NVFP4`/`INT4`, `safetensors`, `GGUF`, `HF Hub`, `MLflow`, `lm-eval-harness`',
+              'Calibration GPUs + Storage Read/Write + Eval Fleet',
+              'Optimizer-free quantized `safetensors` passing quality/safety gates'
+            ],
+            [
+              'Phase 5 · Production Serving',
+              '`Kubernetes`, `NVIDIA Dynamo`, `llm-d`, `vLLM`, `SGLang`, `TensorRT-LLM`, `LMCache`/`NIXL`',
+              'Split: Compute-Bound Prefill (`TTFT`) vs HBM-BW Decode (`TPOT`)',
+              'Streamed tokens under latency SLAs (`TTFT`, `TPOT`, tokens/s/GPU)'
+            ],
+            [
+              'Phase 6 · Monitoring, MLPerf & Flywheel',
+              '`MLPerf` (`v6.1`/`Inference`/`v3.0`), `Nsight`, `DCGM`, `Prometheus`, `Grafana`, `OpenTelemetry`',
+              'Full-Stack Fleet Telemetry + Synthetic Benchmark Harnesses',
+              'Audited efficiency scores + curated failure traces → Phases 1 & 3'
+            ]
+          ]
+        },
+        submodules: [
+          {
+            name: 'Phase 1 · Petabyte Curation & Tokenization',
+            role: 'Deduplicates raw web/code corpora with Spark/Ray Data and encodes sharded binary packs via tiktoken/SentencePiece',
+            color: '#0284C7'
+          },
+          {
+            name: 'Phase 2 · Multi-Week Pre-Training & Async Ckpts',
+            role: 'Saturates thousands of GPUs via PyTorch/Megatron/FSDP2 + CUDA/NCCL while checkpointing terabytes asynchronously',
+            color: '#7C3AED'
+          },
+          {
+            name: 'Phase 3 · Hybrid Rollout + Policy RL Bridge',
+            role: 'Runs vLLM/SGLang rollout engines alongside PyTorch/Megatron learners and sandbox verifiers for SFT/LoRA and GRPO/RLHF',
+            color: '#6D28D9'
+          },
+          {
+            name: 'Phase 4 · Quantization, safetensors & Eval Gate',
+            role: 'Strips optimizer states, quantizes BF16→FP8/NVFP4/INT4, validates quality/safety, and publishes to HF Hub/MLflow',
+            color: '#D97706'
+          },
+          {
+            name: 'Phase 5 · Disaggregated Production Serving',
+            role: 'Pulls registry weights via K8s + Dynamo/llm-d onto vLLM/SGLang/TRT-LLM separating Prefill (TTFT) and Decode (TPOT)',
+            color: '#4F46E5'
+          },
+          {
+            name: 'Phase 6 · MLPerf Auditing & Flywheel Return',
+            role: 'Closes production telemetry, MLPerf benchmarks, and curated user failure cases back into Phase 1 data and Phase 3 RL',
+            color: '#059669'
+          }
+        ],
+        connections: [
+          {
+            targetId: 'ai-7layer-stack',
+            relation: 'Maps every tool invoked across Phases 1–6 onto its structural layer in the 7-layer AI stack'
+          },
+          {
+            targetId: 'ai-checkpoint-storage-loop',
+            relation: 'Expands the Phase 2 → Phase 4 storage bridge converting PyTorch DCP checkpoints into serving safetensors'
+          },
+          {
+            targetId: 'ai-vllm-serving-path',
+            relation: 'Expands Phase 5 production serving from gateway routing through vLLM PagedAttention and KV tiering'
+          },
+          {
+            targetId: 'ai-mlperf-observability',
+            relation: 'Expands Phase 6 benchmarking, safety evaluation, and telemetry loops feeding back into model iteration'
+          },
+          {
+            targetId: 'ai-finetuning-rlhf',
+            relation: 'Interactive animated SVG trace of Phase 3 QLoRA paged offloading and multi-actor GRPO/RLHF rollouts'
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------
+         A03 — Layers 1–3 & 5: PyTorch, CUDA Kernels, NCCL & Cluster Orchestration
+         -------------------------------------------------------------------- */
+      {
+        id: 'ai-cuda-pytorch-cluster',
+        number: 'A03',
+        categoryId: 'ecosystem',
+        category: 'Execution Stack · Orchestration, Frameworks & Kernels',
+        acronym: 'CUDA · PYTORCH',
+        shortName: 'CUDA · PyTorch',
+        title: 'Layers 1–3 & 5: PyTorch, CUDA Kernels, NCCL Collectives & Cluster Orchestration',
+        subtitle: 'How Slurm, Kubernetes (DRA/Kueue) & Ray Launch PyTorch FSDP2/Megatron Graphs Down Into Fused CUDA/Triton Kernels, NVLink/IB Collectives & RDMA/GDS',
+        visualType: '3d',
+        imagePath: 'assets/images/ai-03-cuda-pytorch-cluster.png',
+        aliases: [
+          'CUDA', 'PyTorch', 'ROCm', 'XLA', 'libtorch', 'ATen', 'torch.compile', 'FSDP2',
+          'DTensor', 'Megatron-LM', 'DeepSpeed', 'TorchTitan', 'JAX', 'cuBLAS', 'cuDNN',
+          'CUTLASS', 'FlashAttention', 'FlashInfer', 'Transformer Engine', 'FP8', 'FP4',
+          'Triton', 'NCCL', 'RCCL', 'NVSHMEM', 'NVLink', 'NVSwitch', 'UALink', 'InfiniBand',
+          'RoCEv2', 'RDMA', 'GPUDirect Storage', 'GDS', 'SPDK', 'Slurm', 'Kubernetes',
+          'DRA', 'GPU Operator', 'Kueue', 'Gang Scheduling', 'Ray', 'KubeRay'
+        ],
+        accentColor: '#2563EB',
+        keyMetrics: [
+          { label: 'Compiler & Kernel Layer', value: 'torch.compile → Triton / FlashAttention / cuBLAS' },
+          { label: 'Scale-Up / Scale-Out', value: 'NVLink/UALink (NCCL) + 800G IB/RoCEv2 (RDMA)' },
+          { label: 'Orchestration Control', value: 'Slurm · K8s DRA + Kueue Gang · Ray/KubeRay' }
+        ],
+        whatItDoes: 'Turning Python model definitions into multi-thousand-GPU sustained throughput requires a vertical software-to-hardware translation chain spanning Layers 3, 5, 2, and 1. At Layer 3, `Slurm` (dominant in HPC/pre-training superclusters), `Kubernetes` augmented with Dynamic Resource Allocation (`DRA`), `GPU Operator`, and `Kueue` gang scheduling (ensuring all `N` ranks start atomically without partial-cluster deadlocks), or `Ray` / `KubeRay` (for dynamic multi-actor RL and data pipelines) reserve topology-aligned GPU domains. Inside each container at Layer 5, `PyTorch` (`libtorch` / `ATen` eager C++ tensor runtime) and `torch.compile` (TorchDynamo + TorchInductor) capture graphs and shard them across devices via `FSDP2`, `DTensor`, `Megatron-LM`, `DeepSpeed`, or `TorchTitan` (with `JAX` offering functional SPMD compilation via `XLA`). Those high-level ops lower directly into Layer 2 execution libraries: `CUDA` (or `ROCm` / `XLA`) dispatches dense matrix multiplies to `cuBLAS`, `cuDNN`, and `CUTLASS`, fuses memory-bound softmax/attention into SRAM-tiled `FlashAttention` or `FlashInfer`, executes micro-scaled `FP8`/`FP4` recipes in `Transformer Engine`, and emits custom fused epilogues via `Triton`. Across GPUs, `NCCL` / `RCCL` and `NVSHMEM` overlap `AllReduce`, `ReduceScatter`, `AllGather`, and `AllToAll` collectives over Layer 1 `NVLink` / `NVSwitch` / `UALink` scale-up fabrics and `InfiniBand` / `RoCEv2` scale-out rails, while `GPUDirect RDMA`, `GPUDirect Storage` (`GDS`), and user-space `SPDK` stream tensors directly between NICs, NVMe drives, and GPU `HBM` without waking host CPU bounce buffers.',
+        example: 'Submitting a 1,024-GPU `TorchTitan` + `FSDP2` training job via `Kueue` on `Kubernetes` with `DRA` allocates 16 contiguous `NVSwitch` racks so every `TP=8` group stays inside a single scale-up domain. `torch.compile` fuses RMSNorm, RoPE, and SwiGLU ops into `Triton` kernels while routing attention to `FlashAttention` and `FP8`/`FP4` GEMMs to `Transformer Engine` + `cuBLAS`/`CUTLASS`, cutting HBM traffic by 41% and eliminating Python launch overhead. Concurrently, `NCCL` executes intra-rack `NVLink` collectives at 1.8 TB/s per GPU and inter-rack `FSDP2` `ReduceScatter` over 800G `InfiniBand` `GPUDirect RDMA`, while `GDS` / `SPDK` bypasses host kernel copies to load next-step data shards straight into GPU memory.',
+        rationale: 'A 3D cutaway linking the cluster scheduler control plane down through PyTorch compiler graphs, fused CUDA/Triton SM kernels, NVSwitch scale-up copper/optics, and RDMA/GDS NIC-to-HBM DMA bridges clarifies why framework code speed depends on every underlying layer.',
+        fields: [
+          'Parallel & AI Computing',
+          'Systems Software',
+          'High-Speed Interconnects',
+          'High-Performance Networking'
+        ],
+        specs: [
+          { label: 'Orchestration (L3)', value: 'Slurm · Kubernetes (DRA + GPU Operator + Kueue Gang) · Ray / KubeRay' },
+          { label: 'Training Frameworks (L5)', value: 'PyTorch (libtorch/ATen, torch.compile, FSDP2, DTensor) · JAX · Megatron-LM · DeepSpeed · TorchTitan' },
+          { label: 'Kernels & Runtimes (L2)', value: 'CUDA / ROCm / XLA · cuBLAS / cuDNN / CUTLASS · FlashAttention / FlashInfer · Transformer Engine · Triton' },
+          { label: 'Fabric & Bypass I/O (L1–L2)', value: 'NCCL / RCCL / NVSHMEM over NVLink / NVSwitch / UALink & IB / RoCEv2 · RDMA / GDS / SPDK' }
+        ],
+        referenceTable: {
+          title: 'Layers 1–3 & 5 Execution, Kernel & Orchestration Stack Breakdown',
+          columns: ['Layer & Component', 'Key Software / Libraries', 'Hardware Target', 'Performance Bottleneck Solved'],
+          rows: [
+            [
+              'L3 · Cluster & Gang Scheduling',
+              '`Slurm`, `Kubernetes` (`DRA`, `GPU Operator`, `Kueue`), `Ray` / `KubeRay`',
+              'Multi-Rack GPU Topology & NVLink Domains',
+              'Prevents partial-job deadlocks, fragmented NVSwitch placement, and slow node recovery.'
+            ],
+            [
+              'L5 · Eager & Compiled Graph Runtime',
+              '`PyTorch` (`libtorch`, `ATen`, `torch.compile`), `JAX`',
+              'Host CPU Dispatcher + GPU Command Queues',
+              'Eliminates Python interpreter launch overhead and fuses elementwise graph operators.'
+            ],
+            [
+              'L5 · Distributed Parallelism',
+              '`FSDP2`, `DTensor`, `Megatron-LM`, `DeepSpeed`, `TorchTitan`',
+              'Multi-Node GPU HBM & Interconnect Mesh',
+              'Shards trillion-parameter weights/optimizers across HBM and overlaps compute with comms.'
+            ],
+            [
+              'L2 · Accelerator Runtime & DSL',
+              '`CUDA`, `ROCm`, `XLA`, `Triton`',
+              'GPU Streaming Multiprocessors / Compute Units / TPUs',
+              'Exposes tiled SRAM, warp scheduling, and custom fused kernels without hand-written PTX.'
+            ],
+            [
+              'L2 · Fused Math & Attention Kernels',
+              '`cuBLAS`, `cuDNN`, `CUTLASS`, `FlashAttention`, `FlashInfer`, `Transformer Engine` (`FP8`/`FP4`)',
+              'Tensor Cores & On-Chip L1/Shared SRAM',
+              'Avoids quadratic HBM attention materialization and saturates low-precision Tensor Core FLOPS.'
+            ],
+            [
+              'L2 · Collective Communications',
+              '`NCCL`, `RCCL`, `NVSHMEM`',
+              '`NVLink` / `NVSwitch` / `UALink` + `InfiniBand` / `RoCEv2`',
+              'Implements topology-aware ring/tree `AllReduce`, `ReduceScatter`, `AllGather`, and MoE `AllToAll`.'
+            ],
+            [
+              'L2 · CPU-Bypass Data & Storage I/O',
+              '`GPUDirect RDMA`, `GPUDirect Storage` (`GDS`), `SPDK`',
+              'PCIe Switch, 400G/800G NICs, NVMe eSSD & GPU HBM',
+              'Eliminates host CPU memory copies and kernel page-cache overhead on high-bandwidth transfers.'
+            ]
+          ]
+        },
+        submodules: [
+          {
+            name: 'Slurm / K8s DRA + Kueue / Ray Control Plane',
+            role: 'Schedules gang-allocated GPU pods aligned to NVSwitch/rail topology with automated GPU Operator health checks',
+            color: '#0284C7'
+          },
+          {
+            name: 'PyTorch ATen, torch.compile & FSDP2 / DTensor',
+            role: 'Captures graphs, shards parameters via Megatron-LM/DeepSpeed/TorchTitan, and compiles fused operator schedules',
+            color: '#7C3AED'
+          },
+          {
+            name: 'CUDA / ROCm / XLA & Triton Kernel Engine',
+            role: 'Executes cuBLAS/cuDNN/CUTLASS GEMMs, FlashAttention/FlashInfer SRAM tiling, and Transformer Engine FP8/FP4 math',
+            color: '#059669'
+          },
+          {
+            name: 'NCCL / RCCL / NVSHMEM Collective Fabric',
+            role: 'Coordinates sub-microsecond intra-rack NVLink/NVSwitch/UALink collectives and rail-optimized IB/RoCEv2 scale-out',
+            color: '#4F46E5'
+          },
+          {
+            name: 'RDMA, GPUDirect Storage (GDS) & SPDK Bypass',
+            role: 'Streams NIC packets and NVMe extents directly into GPU HBM apertures without host CPU bounce-buffer stalls',
+            color: '#EA580C'
+          }
+        ],
+        connections: [
+          {
+            targetId: 'ai-7layer-stack',
+            relation: 'Places this L1–L3 & L5 compute execution core within the full 7-layer AI stack'
+          },
+          {
+            targetId: 'ai-checkpoint-storage-loop',
+            relation: 'Connects FSDP2/Megatron + NCCL execution steps directly into async PyTorch DCP/Orbax checkpoint bursts'
+          },
+          {
+            targetId: 'ai-pretraining-3d',
+            relation: 'Interactive animated SVG trace of 4D parallelism collectives overlapping FP8 Tensor Core GEMMs'
+          },
+          {
+            targetId: 'gpu-internals',
+            targetNumber: '#12',
+            targetAcronym: 'GPU',
+            targetTitle: 'GPU Internals — Massively Parallel Compute & Tensor Architecture',
+            relation: 'Shows the SM warp schedulers, Tensor Cores, shared SRAM, and TMA units targeted by CUTLASS, Triton, and FlashAttention',
+            externalUrl: ARCHSTACK_BASE + 'gpu-internals',
+            externalApp: 'ArchStack',
+            accentColor: '#2563EB'
+          },
+          {
+            targetId: 'nic-dpu-fabric',
+            targetNumber: '#09',
+            targetAcronym: 'DPU / NVLink',
+            targetTitle: 'SmartNIC / DPU, RDMA (RoCEv2) & Scale-Up Accelerator Fabrics',
+            relation: 'Inspects the NVSwitch scale-up links and 400G/800G RoCEv2/InfiniBand RDMA NIC hardware driven by NCCL',
+            externalUrl: ARCHSTACK_BASE + 'nic-dpu-fabric',
+            externalApp: 'ArchStack',
+            accentColor: '#0D9488'
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------
+         A04 — Core Data Flow 1: Training-to-Checkpoint Storage Loop
+         -------------------------------------------------------------------- */
+      {
+        id: 'ai-checkpoint-storage-loop',
+        number: 'A04',
+        categoryId: 'training',
+        category: 'Core Data Flow 1 · Training Persistence & Export',
+        acronym: 'CHECKPOINT LOOP',
+        shortName: 'Checkpoint Loop',
+        title: 'Core Data Flow 1: Training-to-Checkpoint Storage Loop (PyTorch DCP, Orbax & safetensors)',
+        subtitle: 'Storage (Lustre/WEKA/VAST/GPFS/S3) → DataLoader → FSDP2/Megatron + CUDA/NCCL → Async HBM-to-DRAM Staging (~1.5 s) → NVMe Burst → safetensors Registry',
+        visualType: '3d',
+        imagePath: 'assets/images/ai-04-checkpoint-storage.png',
+        aliases: [
+          'Core Data Flow 1', 'Checkpoint Storage Loop', 'Checkpoints', 'PyTorch DCP',
+          'Distributed Checkpoint', 'Google Orbax', 'Orbax', 'Async Checkpointing',
+          'safetensors', 'GGUF', 'HF Hub', 'MLflow', 'Lustre', 'WEKA', 'VAST', 'GPFS', 'S3',
+          'GCS', 'PyTorch DataLoader', 'FSDP2', 'Megatron', 'NVMe eSSD', 'FDP',
+          'Flexible Data Placement', 'Pinned Host DRAM', 'Optimizer States', 'Zero-Copy mmap'
+        ],
+        accentColor: '#EA580C',
+        keyMetrics: [
+          { label: 'Core Data Flow 1', value: 'FS/S3 → DataLoader → FSDP2/NCCL → DCP/Orbax → NVMe' },
+          { label: 'Async GPU Pause', value: '~1.5 s HBM → Pinned DRAM (BG NVMe/RDMA Drain)' },
+          { label: 'Serving Export Format', value: 'Strip Optimizers → Zero-Copy safetensors / GGUF' }
+        ],
+        whatItDoes: 'Core Data Flow 1 governs the bidirectional storage loop that makes multi-week frontier training viable: `Storage (Lustre / WEKA / VAST / GPFS / S3)` → `PyTorch DataLoader` → `FSDP2 / Megatron` → `CUDA Kernels + NCCL All-Reduce` → `PyTorch DCP / Google Orbax Async Save` → `Burst Write to NVMe eSSD / Parallel Storage`. Cluster compute efficiency collapses from either end of this loop: if parallel storage starves sequential shard reads, Tensor Cores sit idle waiting on data loaders; conversely, if synchronous checkpoint dumps pause thousands of GPUs while flushing multi-terabyte model weights and AdamW optimizer states over the network, cluster goodput plunges by 10–25%. Modern persistence decouples GPU execution from flash latency through two-stage asynchronous staging: `PyTorch DCP` or `Google Orbax` copies sharded tensors from GPU `HBM` into pinned host `DRAM` in ~1.5 seconds (or less over PCIe Gen5/Gen6 / NVLink-C2C) and immediately resumes GPU training while background threads drain terabytes via `NVMe eSSD` burst buffers and `RDMA` writes into `Lustre`, `WEKA`, `VAST`, `GPFS`, or `S3`/`GCS` with NVMe Flexible Data Placement (`FDP`) minimizing SSD write amplification. Once training completes, the export pipeline strips bulky FP32 optimizer states and serializes clean, zero-copy memory-mappable `safetensors` (or quantized `GGUF` for edge/local engines) into `HF Hub` or `MLflow`, turning a training checkpoint into an immutable serving artifact.',
+        example: 'During a 4,096-GPU `FSDP2` run consuming 1.8 TB/s of sequential tokenized shards from a `WEKA`/`VAST` NVMe-oF tier, every 20 minutes `PyTorch DCP` triggers an async snapshot of 16 TB of distributed weights, gradients, and optimizer moments (`32 GB` per GPU). Stage 1 DMAs each shard into pinned host `DRAM` in `1.4 seconds`, immediately releasing all 4,096 GPUs back to `CUDA` + `NCCL` training steps. Over the next 22 seconds in the background, host I/O workers burst-write shards to local PCIe Gen5 `NVMe eSSD` drives (isolated into dedicated `FDP` reclaim units to avoid GC stalls) and replicate to `Lustre`/`S3`. At run completion, optimizer tensors are dropped and the final 700 GB `FP8` weights write once as memory-mappable `safetensors` into `MLflow` and `HF Hub` for instant `vLLM` startup.',
+        rationale: 'A 3D cutaway of the storage-to-GPU-to-checkpoint loop exposes why host pinned DRAM staging, NVMe burst drives, parallel file systems, and optimizer-free safetensors export are indispensable for sustaining >95% training goodput.',
+        fields: [
+          'Storage Systems',
+          'Parallel & AI Computing',
+          'Memory Systems',
+          'Systems Software'
+        ],
+        specs: [
+          { label: 'Inbound Read Path', value: 'Lustre / WEKA / VAST / GPFS / S3 → PyTorch DataLoader → GPU HBM' },
+          { label: 'Outbound Async Checkpoint', value: 'FSDP2 / Megatron → PyTorch DCP / Orbax → Pinned Host DRAM (~1.5 s) → NVMe / Parallel FS' },
+          { label: 'Write Burst Profile', value: 'Synchronized Multi-TB Cluster Bursts · NVMe FDP / PLP Prevents Write Amplification' },
+          { label: 'Serving Handoff Format', value: 'Strip FP32 Optimizer States → Zero-Copy mmap safetensors / GGUF in HF Hub / MLflow' }
+        ],
+        referenceTable: {
+          title: 'Core Data Flow 1 · Training Artifact & Storage Tier Comparison',
+          columns: ['Artifact / Storage Tier', 'Engine / Format', 'I/O Pattern & Access', 'Role in Training → Serving Bridge'],
+          rows: [
+            [
+              'Training Corpus Shards',
+              '`PyTorch DataLoader`, `Ray Data`, `WebDataset` / `Parquet`',
+              'Sustained high-throughput sequential reads (1–8 MB extents)',
+              'Prevents GPU Tensor Core starvation across thousands of training ranks.'
+            ],
+            [
+              'GPU HBM Active Training State',
+              '`FSDP2` / `Megatron` + `CUDA` / `NCCL`',
+              '4.8–8.0 TB/s in-package reads/writes every micro-step',
+              'Holds live FP8/BF16 weights, gradients, FP32 master copy, and AdamW moments.'
+            ],
+            [
+              'Stage-1 Async Host Staging',
+              '`PyTorch DCP` / `Google Orbax` Async Save',
+              '~1.5 s DMA burst from GPU `HBM` → pinned host `DRAM`',
+              'Eliminates multi-minute GPU compute stalls while snapshots drain asynchronously.'
+            ],
+            [
+              'Stage-2 Local NVMe Burst Tier',
+              'Enterprise `NVMe eSSD` (`FDP` / `PLP`, `SPDK` / `GDS`)',
+              'Synchronized multi-GB/s per-node sequential burst writes',
+              'Absorbs terabyte checkpoint waves locally and enables rapid rank-level restore.'
+            ],
+            [
+              'Shared Parallel FS & Object Store',
+              '`Lustre`, `WEKA`, `VAST`, `GPFS`, `S3`, `GCS`',
+              'Scale-out `RDMA` / `NVMe-oF` & S3 multipart persistence',
+              'Guarantees durable cluster-wide checkpoint recovery across node/rack failures.'
+            ],
+            [
+              'Production Serving Weights',
+              '`safetensors`, `GGUF` in `HF Hub` / `MLflow`',
+              'Read-mostly zero-copy `mmap` / `GDS` fast load into inference GPUs',
+              'Strips optimizer state (4–6× smaller) to hand off immutable weights to `vLLM`/`SGLang`.'
+            ]
+          ]
+        },
+        submodules: [
+          {
+            name: 'Parallel FS & Object Data Tier',
+            role: 'Lustre, WEKA, VAST, GPFS, and S3/GCS delivering sustained sequential training shards without dataloader stalls',
+            color: '#0284C7'
+          },
+          {
+            name: 'PyTorch DataLoader & FSDP2/Megatron Loop',
+            role: 'Feeds tokenized batches into CUDA GEMMs and NCCL All-Reduce/ReduceScatter steps across distributed ranks',
+            color: '#7C3AED'
+          },
+          {
+            name: 'PyTorch DCP / Orbax Stage-1 DRAM Snapshot',
+            role: 'Copies sharded model and optimizer tensors from HBM to pinned host DRAM in ~1.5 s so GPUs resume training immediately',
+            color: '#D97706'
+          },
+          {
+            name: 'NVMe eSSD Burst & Background RDMA Drain',
+            role: 'Streams staged checkpoints to local FDP-enabled NVMe drives and commits durable snapshots to shared parallel storage',
+            color: '#EA580C'
+          },
+          {
+            name: 'Optimizer Strip & safetensors / GGUF Registry',
+            role: 'Exports compact zero-copy memory-mappable weights into HF Hub and MLflow for Layer 6 production serving engines',
+            color: '#059669'
+          }
+        ],
+        connections: [
+          {
+            targetId: 'ai-data-checkpoint-pipeline',
+            relation: 'Interactive animated SVG walkthrough of multimodal ingestion, DALI decode, and two-tier async checkpoint stages'
+          },
+          {
+            targetId: 'ai-cuda-pytorch-cluster',
+            relation: 'Supplies training batches to and snapshots state from the PyTorch FSDP2/Megatron + CUDA/NCCL compute loop'
+          },
+          {
+            targetId: 'ai-vllm-serving-path',
+            relation: 'Publishes optimizer-free safetensors checkpoints into HF Hub/MLflow pulled at startup by vLLM and SGLang pods'
+          },
+          {
+            targetId: 'std-write',
+            targetNumber: 'IO',
+            targetAcronym: 'NVMe Write',
+            targetTitle: 'Standard Buffered & Direct NVMe Write Data Path',
+            relation: 'Traces the exact host-DRAM to PCIe NVMe submission queue, FTL, and NAND program path during checkpoint flushes',
+            externalUrl: IOPATH_BASE + 'std-write',
+            externalApp: 'IOPath',
+            accentColor: '#EA580C'
+          },
+          {
+            targetId: 'fdp-write',
+            targetNumber: 'IO',
+            targetAcronym: 'NVMe FDP',
+            targetTitle: 'Flexible Data Placement (FDP) Stream-Isolated Write Path',
+            relation: 'Shows how FDP Reclaim Unit Handles isolate terabyte checkpoint streams from metadata/logs to eliminate SSD GC tail stalls',
+            externalUrl: IOPATH_BASE + 'fdp-write',
+            externalApp: 'IOPath',
+            accentColor: '#DC2626'
+          },
+          {
+            targetId: 'nvme-gpudirect-p2p',
+            targetNumber: '#22',
+            targetAcronym: 'GDS / P2P DMA',
+            targetTitle: 'GPUDirect Storage (GDS), PCIe Peer-to-Peer DMA & CMB / PMR',
+            relation: 'Inspects the PCIe peer-to-peer DMA fabric moving shards and checkpoints directly between NVMe SSDs and GPU HBM',
+            externalUrl: ARCHSTACK_BASE + 'nvme-gpudirect-p2p',
+            externalApp: 'ArchStack',
+            accentColor: '#EA580C'
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------
+         A05 — Core Data Flow 2: Prompt-to-Token Serving Path
+         -------------------------------------------------------------------- */
+      {
+        id: 'ai-vllm-serving-path',
+        number: 'A05',
+        categoryId: 'inference',
+        category: 'Core Data Flow 2 · Production Serving & KV Tiering',
+        acronym: 'vLLM SERVING PATH',
+        shortName: 'vLLM Serving',
+        title: 'Core Data Flow 2: Prompt-to-Token Serving Path (vLLM, PagedAttention, Dynamo & KV Tiering)',
+        subtitle: 'User App / Agent (LangGraph, MCP, Guardrails) → LiteLLM / Envoy + Dynamo / llm-d → vLLM / SGLang Continuous Batcher → Tiered PagedAttention KV → Streamed Tokens',
+        visualType: '3d',
+        imagePath: 'assets/images/ai-05-vllm-serving-path.png',
+        aliases: [
+          'Core Data Flow 2', 'Prompt-to-Token', 'Serving Path', 'vLLM', 'PagedAttention',
+          'SGLang', 'RadixAttention', 'TensorRT-LLM', 'llama.cpp', 'Ollama', 'LMCache',
+          'Mooncake', 'NIXL', 'NVIDIA Dynamo', 'llm-d', 'KServe', 'Triton Inference Server',
+          'LangGraph', 'LlamaIndex', 'CrewAI', 'GitHub Copilot SDK', 'MCP', 'Outlines',
+          'xGrammar', 'NeMo Guardrails', 'LiteLLM', 'Envoy AI Gateway', 'Continuous Batching',
+          'Prefix-Cache Routing', 'Prefill Decode Disaggregation', 'FlashAttention', 'FlashInfer'
+        ],
+        accentColor: '#4F46E5',
+        keyMetrics: [
+          { label: 'Core Data Flow 2', value: 'Agent/Gateway → Dynamo/llm-d → vLLM → Tiered KV → Tokens' },
+          { label: 'Concurrency Engine', value: 'Continuous Batching + PagedAttention / RadixAttention' },
+          { label: 'KV Memory Hierarchy', value: 'GPU HBM → Host DRAM → NVMe SSD (LMCache/Mooncake/NIXL)' }
+        ],
+        whatItDoes: 'Core Data Flow 2 traces every millisecond of a live production request from user application to streamed token: `User App / Agent (LangGraph, LlamaIndex, CrewAI, GitHub Copilot SDK, MCP + Outlines/xGrammar + NeMo Guardrails)` → `API Gateway (LiteLLM / Envoy AI Gateway)` + `Distributed Orchestrator (NVIDIA Dynamo / llm-d / KServe / Triton)` → `vLLM Continuous Batcher` (alongside `SGLang RadixAttention`, `TensorRT-LLM`, and edge runtimes `llama.cpp` / `Ollama`) → `PagedAttention Virtual KV Lookup (GPU HBM → Host DRAM → NVMe SSD via LMCache / Mooncake / NIXL)` → `FlashAttention / FlashInfer / CUDA GEMM` → `Streamed Token Response`. At the ingress layer, gateways enforce token budgets, failover, and policy guardrails while distributed routers (`NVIDIA Dynamo`, `llm-d`) perform prefix-cache-aware routing and split traffic across dedicated Prefill and Decode pools. Inside the serving engine, `PyTorch` often still remains under the hood for clean model definitions and weight loading, yet concurrent user capacity is dictated by iteration-level continuous batching, fused `FlashAttention`/`FlashInfer` `CUDA` kernels, and virtualized KV-cache memory tiering (`PagedAttention`, `RadixAttention`, `LMCache`, `Mooncake`, `NIXL`) that avoids wasting 60–80% of scarce GPU `HBM` on over-reserved static context buffers and offloads warm multi-turn prefixes into host `DRAM` and `NVMe SSD` tiers.',
+        example: 'An enterprise coding assistant built on `LangGraph` + `GitHub Copilot SDK` invokes repository tools over `MCP`, validates safety via `NeMo Guardrails`, and requests JSON tool calls constrained by `xGrammar`. `Envoy AI Gateway` + `LiteLLM` forwards the 48K-token prompt to `NVIDIA Dynamo` / `llm-d`, whose prefix-aware router spots an 88% warm repository KV-cache prefix already cached in `LMCache` / `NIXL` host DRAM + `NVMe SSD` on Worker Pool B. `vLLM` continuous batching injects the request mid-iteration without waiting for slower sequences to finish, hydrates the cached KV pages into `PagedAttention` HBM blocks in 28 ms, executes `FlashInfer` + FP8 `CUDA` GEMMs across disaggregated Prefill/Decode GPUs, and streams tokens back at 140 tokens/s while maintaining 90 ms `TTFT`.',
+        rationale: 'A 3D cutaway of the prompt-to-token highway exposes how Layer 7 agent gateways, prefix-aware distributed routers, vLLM continuous batching, and three-tier HBM→DRAM→NVMe KV-cache memory management work together to multiply concurrent serving capacity.',
+        fields: [
+          'Parallel & AI Computing',
+          'Memory Systems',
+          'Systems Software',
+          'High-Performance Networking'
+        ],
+        specs: [
+          { label: 'App & Gateway Ingress (L7)', value: 'LangGraph / LlamaIndex / CrewAI / MCP + Outlines / xGrammar + NeMo Guardrails → LiteLLM / Envoy' },
+          { label: 'Distributed Router (L6)', value: 'NVIDIA Dynamo · llm-d · KServe · Triton (Prefix-Aware Routing + P/D Disaggregation)' },
+          { label: 'Serving Runtimes (L6)', value: 'vLLM (PagedAttention) · SGLang (RadixAttention) · TensorRT-LLM · llama.cpp / Ollama' },
+          { label: 'Tiered KV & Kernels (L6/L2)', value: 'LMCache / Mooncake / NIXL (HBM → DRAM → NVMe) + FlashAttention / FlashInfer / CUDA GEMM' }
+        ],
+        referenceTable: {
+          title: 'Core Data Flow 2 · Layer 6 & 7 Prompt-to-Token Serving Stack Matrix',
+          columns: ['Stage in Serving Path', 'Production Systems', 'Latency / Capacity Lever', 'Memory & Hardware Path'],
+          rows: [
+            [
+              '1 · Agent & App Frameworks (L7)',
+              '`LangGraph`, `LlamaIndex`, `CrewAI`, `GitHub Copilot SDK`, `MCP`',
+              'Multi-step tool loops, retrieval context assembly, session state',
+              'Host CPU microservice pods issuing concurrent RPC/SSE streams'
+            ],
+            [
+              '2 · Constrained Output & Safety (L7)',
+              '`Outlines`, `xGrammar`, `NeMo Guardrails`',
+              'Zero-retry schema compliance via token logit masking and policy rails',
+              'CPU/GPU lightweight finite-state masks applied per decode step'
+            ],
+            [
+              '3 · AI API Gateway (L7)',
+              '`LiteLLM`, `Envoy AI Gateway`',
+              'Rate limits, semantic failover, multi-tenant token accounting',
+              'L7 proxy / SmartNIC TLS termination feeding backend inference clusters'
+            ],
+            [
+              '4 · Distributed Serving Orchestrator (L6)',
+              '`NVIDIA Dynamo`, `llm-d`, `KServe`, `Triton`',
+              'Prefix-cache-aware routing + Prefill/Decode pool disaggregation',
+              'KV-aware scheduler tracking warm prefix locations across `RDMA` pods'
+            ],
+            [
+              '5 · Continuous Batcher & Engine (L6)',
+              '`vLLM`, `SGLang`, `TensorRT-LLM`, `llama.cpp` / `Ollama`',
+              'Iteration-level batching eliminates head-of-line padding waste',
+              '`PyTorch` / C++ model runner scheduling dynamic GPU micro-batches'
+            ],
+            [
+              '6 · Virtual KV & Memory Tiering (L6)',
+              '`PagedAttention`, `RadixAttention`, `LMCache`, `Mooncake`, `NIXL`',
+              'Copy-on-write prefix reuse + multi-tier KV offload boosts concurrency 4–10×',
+              'GPU `HBM` (Hot) ↔ Host `DRAM` / `CXL` (Warm) ↔ `NVMe SSD` (Cold)'
+            ],
+            [
+              '7 · Fused Attention & Token Stream (L2)',
+              '`FlashAttention`, `FlashInfer`, `CUDA` FP8/FP4 GEMM',
+              'Maximizes `TTFT` Tensor FLOPS and `TPOT` HBM bandwidth efficiency',
+              'On-chip GPU SRAM tiled attention + `HBM3E` weight/KV streaming → SSE'
+            ]
+          ]
+        },
+        submodules: [
+          {
+            name: 'L7 Agent, MCP & Guardrail Layer',
+            role: 'LangGraph, LlamaIndex, CrewAI, GitHub Copilot SDK, MCP tool connectors, Outlines/xGrammar schemas, and NeMo Guardrails',
+            color: '#0284C7'
+          },
+          {
+            name: 'AI Gateway & Prefix-Aware Router',
+            role: 'LiteLLM / Envoy AI Gateway paired with NVIDIA Dynamo / llm-d / KServe / Triton routing prompts to warm KV pools',
+            color: '#7C3AED'
+          },
+          {
+            name: 'vLLM / SGLang / TRT-LLM Continuous Batcher',
+            role: 'Executes iteration-level batching (with PyTorch model definitions or compiled TRT/llama.cpp graphs) to maximize GPU utilization',
+            color: '#4F46E5'
+          },
+          {
+            name: 'PagedAttention & Tiered KV Fabric',
+            role: 'Virtualizes HBM KV blocks and tiers shared prefixes across Host DRAM and NVMe SSDs via LMCache, Mooncake, and NIXL',
+            color: '#D97706'
+          },
+          {
+            name: 'FlashAttention / FlashInfer Kernel Stream',
+            role: 'Streams active FP8/NVFP4 weights and paged KV blocks through fused CUDA kernels directly into SSE token responses',
+            color: '#059669'
+          }
+        ],
+        connections: [
+          {
+            targetId: 'ai-inference-prefill-decode',
+            relation: 'Interactive animated SVG trace of the Roofline split between Prefill TTFT GEMMs and Decode TPOT HBM bandwidth'
+          },
+          {
+            targetId: 'ai-rag-pipeline',
+            relation: 'Interactive animated SVG trace of hybrid BM25 + ANN retrieval feeding grounded prompts into this serving path'
+          },
+          {
+            targetId: 'ai-checkpoint-storage-loop',
+            relation: 'Pulls immutable safetensors/GGUF artifacts produced by Core Data Flow 1 directly from HF Hub / MLflow'
+          },
+          {
+            targetId: 'ai-mlperf-observability',
+            relation: 'Audits Offline/Server tokens/s, TTFT, and TPOT SLAs via MLPerf Inference and OpenTelemetry traces'
+          },
+          {
+            targetId: 'hbm-stack',
+            targetNumber: '#13',
+            targetAcronym: 'HBM',
+            targetTitle: 'HBM (High Bandwidth Memory) — 3D-Stacked DRAM & Interposer',
+            relation: 'Sets the physical read-bandwidth ceiling for autoregressive decode steps and hot PagedAttention KV blocks',
+            externalUrl: ARCHSTACK_BASE + 'hbm-stack',
+            externalApp: 'ArchStack',
+            accentColor: '#0D9488'
+          },
+          {
+            targetId: 'cxl-pooling',
+            targetNumber: '#05',
+            targetAcronym: 'CXL',
+            targetTitle: 'Compute Express Link (CXL 3.1) Coherent Memory Pooling',
+            relation: 'Provides sub-microsecond shared DRAM capacity for LMCache and Mooncake multi-turn KV-cache offloading',
+            externalUrl: ARCHSTACK_BASE + 'cxl-pooling',
+            externalApp: 'ArchStack',
+            accentColor: '#D97706'
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------
+         A06 — Core Data Flow 3: MLPerf Benchmarking & Full-Stack Telemetry
+         -------------------------------------------------------------------- */
+      {
+        id: 'ai-mlperf-observability',
+        number: 'A06',
+        categoryId: 'ecosystem',
+        category: 'Core Data Flow 3 · Cross-Cutting Validation & Telemetry',
+        acronym: 'MLPERF & EVALS',
+        shortName: 'MLPerf & Evals',
+        title: 'Core Data Flow 3: MLPerf Benchmarking (Training v6.1, Inference, Storage v3.0) & Telemetry',
+        subtitle: 'Standardized MLPerf Harness Auditing Training Time-to-Quality, Inference SLAs & Storage/KV I/O Ceilings Alongside Model Evals & Full-Stack Profiling',
+        visualType: '3d',
+        imagePath: 'assets/images/ai-06-mlperf-benchmark.png',
+        aliases: [
+          'Core Data Flow 3', 'MLPerf', 'MLPerf Training v6.1', 'MLPerf Inference',
+          'MLPerf Storage v3.0', 'MLCommons', 'Benchmarking', 'Offline', 'Server', 'TTFT',
+          'TPOT', 'Time to Train', 'lm-eval-harness', 'SWE-bench', 'AILuminate',
+          'LLM-as-a-Judge', 'NVIDIA Nsight Systems', 'Nsight Compute', 'DCGM', 'Prometheus',
+          'Grafana', 'Weights & Biases', 'W&B', 'MLflow Tracing', 'OpenTelemetry',
+          'Observability', 'Profiling', 'KV-Cache I/O', 'POSIX', 'S3'
+        ],
+        accentColor: '#DC2626',
+        keyMetrics: [
+          { label: 'Core Data Flow 3', value: 'MLPerf Harness → Train v6.1 / Infer / Storage v3.0' },
+          { label: 'Model Quality & Safety', value: 'lm-eval-harness · SWE-bench · AILuminate · Judge' },
+          { label: 'Full-Stack Telemetry', value: 'Nsight · DCGM · Prometheus/Grafana · W&B · OTel' }
+        ],
+        whatItDoes: 'Core Data Flow 3 is the cross-cutting verification loop that proves an entire AI system actually delivers real-world throughput rather than datasheet peak FLOPS. A faster GPU alone is meaningless if `CUDA` kernels are unfused, `vLLM` continuous batching stalls on KV fragmentation, or `NVMe`/parallel storage bottlenecks data loading, terabyte checkpoints, and KV-cache offloading. The standardized `MLPerf` harness injects reproducible datasets and closed/open-division rules across three complementary suites: `MLPerf Training v6.1` audits wall-clock time-to-train to a strict target accuracy across `PyTorch` + `CUDA` + `NCCL` scale-out clusters; `MLPerf Inference` measures `Offline` peak throughput and `Server` query-per-second capacity under strict `TTFT` and `TPOT` latency SLAs on `vLLM` / `TensorRT-LLM`; and `MLPerf Storage v3.0` isolates `POSIX`/`S3` training data ingestion, synchronized burst checkpointing, and LLM KV-cache `NVMe` read/write ceilings without requiring live GPU compute. Because speed without accuracy is useless, release gates pair hardware benchmarks with Model Quality & Safety Evals (`lm-eval-harness`, `SWE-bench`, `AILuminate`, `LLM-as-a-Judge`), while continuous Full-Stack Telemetry & Profiling (`NVIDIA Nsight Systems` / `Nsight Compute`, `DCGM`, `Prometheus` / `Grafana`, `Weights & Biases`, `MLflow Tracing`, `OpenTelemetry`) pinpoints kernel bubbles, ECC/thermal throttling, RDMA congestion, and storage tail latency across all seven layers.',
+        example: 'Before accepting a new 512-GPU liquid-cooled cluster into production, infrastructure engineers run all three `MLPerf` suites: `MLPerf Storage v3.0` immediately exposes that default `POSIX` mount settings throttle simulated 4-GPU-per-client checkpoint bursts at 48 GB/s instead of the target 95 GB/s, prompting `GDS` + `FDP` tuning that doubles storage utilization. Next, `MLPerf Training v6.1` paired with `NVIDIA Nsight Systems` reveals a 9% `NCCL` `AllGather` stall caused by misconfigured RoCEv2 ECN thresholds, which once fixed lifts training `MFU` from 47% to 54%. Finally, `MLPerf Inference` validates `vLLM` FP8 serving at 18,400 tokens/s within a 150 ms `TTFT` / 25 ms `TPOT` Server SLA while `lm-eval-harness`, `SWE-bench`, and `AILuminate` verify zero quantization regression, handing off continuous fleet monitoring to `DCGM`, `Prometheus`/`Grafana`, `W&B`, `MLflow Tracing`, and `OpenTelemetry`.',
+        rationale: 'A 3D diagnostic command-bridge cutaway with three parallel MLPerf test rigs (Training v6.1, Inference, Storage v3.0) feeding unified eval and telemetry telemetry screens demonstrates why benchmarking must audit compute, serving software, and storage simultaneously.',
+        fields: [
+          'Parallel & AI Computing',
+          'Systems Software',
+          'Storage Systems',
+          'Computer Architecture'
+        ],
+        specs: [
+          { label: 'MLPerf Compute Suites', value: 'MLPerf Training v6.1 (Time-to-Quality) · MLPerf Inference (Offline & Server TTFT/TPOT)' },
+          { label: 'MLPerf Storage v3.0', value: 'Audits POSIX/S3 Data Loaders, Synchronized Checkpoint Bursts & KV-Cache NVMe I/O' },
+          { label: 'Quality & Safety Evals', value: 'lm-eval-harness · SWE-bench · AILuminate · LLM-as-a-Judge Release Gates' },
+          { label: 'Profiling & Telemetry', value: 'NVIDIA Nsight Systems/Compute · DCGM · Prometheus/Grafana · W&B · MLflow Tracing · OpenTelemetry' }
+        ],
+        referenceTable: {
+          title: 'Core Data Flow 3 · Cross-Cutting MLPerf, Evaluation & Telemetry Matrix',
+          columns: ['Suite / Tool', 'Scope & Version', 'Primary Audited Metrics', 'Bottleneck / Risk Isolated'],
+          rows: [
+            [
+              '`MLPerf Training`',
+              'Version `v6.1` (Closed & Open Divisions)',
+              'Time-to-train to target convergence, scaling efficiency, `MFU`',
+              'Exposes `PyTorch` graph overhead, unfused `CUDA` kernels, and `NCCL` collective stragglers.'
+            ],
+            [
+              '`MLPerf Inference`',
+              'Datacenter & Edge (`Offline` & `Server`)',
+              'Tokens/s, QPS under strict `TTFT` and `TPOT` / `ITL` SLAs',
+              'Exposes `vLLM`/`TensorRT-LLM` batching inefficiencies, HBM bandwidth limits, and KV fragmentation.'
+            ],
+            [
+              '`MLPerf Storage`',
+              'Version `v3.0` (Simulated Accelerator Clients)',
+              'Accelerator utilization %, MB/s shard read, GB/s checkpoint burst, KV IOPS',
+              'Isolates `POSIX`/`S3` dataloader starvation, checkpoint write stalls, and `NVMe` KV-cache ceilings.'
+            ],
+            [
+              'Capability Benchmarks',
+              '`lm-eval-harness`, `SWE-bench`',
+              'Zero/few-shot accuracy, Pass@1 coding resolution rate',
+              'Detects silent accuracy degradation from `FP8`/`NVFP4`/`INT4` quantization or RL drift.'
+            ],
+            [
+              'Safety & Judge Evals',
+              '`AILuminate`, `LLM-as-a-Judge`',
+              'Hazard refusal rates, groundedness, rubric win-rate',
+              'Prevents unsafe outputs, hallucination regressions, and alignment collapse before rollout.'
+            ],
+            [
+              'GPU Kernel & Node Profilers',
+              '`NVIDIA Nsight Systems`, `Nsight Compute`, `DCGM`',
+              'Warp occupancy, Tensor Core utilization, PCIe/NVLink BW, ECC/XID faults',
+              'Pinpoints kernel launch gaps, memory coalescing stalls, and silent hardware degradation.'
+            ],
+            [
+              'Fleet & Agent Observability',
+              '`Prometheus` / `Grafana`, `Weights & Biases`, `MLflow Tracing`, `OpenTelemetry`',
+              'Loss curves, cluster goodput, p99 end-to-end agent trace latency',
+              'Correlates Layer 7 agent/RAG tail latency with Layer 1–6 GPU, network, and storage events.'
+            ]
+          ]
+        },
+        submodules: [
+          {
+            name: 'MLPerf Training v6.1 Audit Rig',
+            role: 'Benchmarks full-stack PyTorch + CUDA + NCCL time-to-train convergence across multi-node accelerator clusters',
+            color: '#7C3AED'
+          },
+          {
+            name: 'MLPerf Inference Offline & Server Harness',
+            role: 'Stresses vLLM, SGLang, and TensorRT-LLM throughput and tail TTFT/TPOT latency under realistic arrival curves',
+            color: '#4F46E5'
+          },
+          {
+            name: 'MLPerf Storage v3.0 I/O Generator',
+            role: 'Isolates POSIX/S3 data loading, terabyte checkpoint bursts, and NVMe KV-cache offload limits independently of GPUs',
+            color: '#EA580C'
+          },
+          {
+            name: 'Model Quality & Safety Eval Gate',
+            role: 'Runs lm-eval-harness, SWE-bench, AILuminate, and LLM-as-a-Judge before approving quantized checkpoints for serving',
+            color: '#059669'
+          },
+          {
+            name: 'Nsight, DCGM & OpenTelemetry Stack',
+            role: 'Correlates SM kernel profiles, GPU health telemetry, Prometheus/Grafana alerts, W&B runs, and MLflow agent traces',
+            color: '#DC2626'
+          }
+        ],
+        connections: [
+          {
+            targetId: 'ai-7layer-stack',
+            relation: 'Sits as the vertical cross-cutting rail validating every layer from L1 hardware to L7 agent gateways'
+          },
+          {
+            targetId: 'ai-lifecycle-phases',
+            relation: 'Powers Phase 4 release gates and Phase 6 continuous monitoring feeding back into Phases 1 and 3'
+          },
+          {
+            targetId: 'ai-checkpoint-storage-loop',
+            relation: 'Uses MLPerf Storage v3.0 to stress-test dataloader throughput and synchronized checkpoint bursts'
+          },
+          {
+            targetId: 'ai-vllm-serving-path',
+            relation: 'Uses MLPerf Inference Server mode and OpenTelemetry to enforce TTFT, TPOT, and KV-tiering SLAs'
+          },
+          {
+            targetId: 'nvme-of-rdma-tcp',
+            targetNumber: '#21',
+            targetAcronym: 'NVMe-oF',
+            targetTitle: 'NVMe over Fabrics — RDMA (RoCEv2 / InfiniBand), TCP & FC-NVMe',
+            relation: 'Examines the disaggregated flash fabric audited under MLPerf Storage v3.0 training and KV-cache workloads',
+            externalUrl: ARCHSTACK_BASE + 'nvme-of-rdma-tcp',
+            externalApp: 'ArchStack',
+            accentColor: '#DC2626'
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------
+         A07 — Frontier Distributed Pre-Training (Interactive Animated SVG)
          -------------------------------------------------------------------- */
       {
         id: 'ai-pretraining-3d',
-        number: 'A01',
+        number: 'A07',
         categoryId: 'training',
         category: 'Frontier Distributed Model Training',
         acronym: 'PRE-TRAINING',
         shortName: 'Pre-Training',
         title: 'Frontier Distributed Pre-Training — TP, PP, FSDP & RDMA Collectives',
         subtitle: 'Mapping Trillion-Parameter GEMMs & 4D Parallelism (TP + CP + PP + FSDP/ZeRO-3) onto Tensor Cores, NVLink Domains & 800G RoCE/IB',
+        visualType: 'diagram',
         aliases: [
           'Distributed Pre-Training', '3D Parallelism', '4D Parallelism', 'Tensor Parallelism', 'TP',
           'Pipeline Parallelism', 'PP', 'Context Parallelism', 'CP', 'Expert Parallelism', 'EP',
@@ -129,6 +1069,10 @@
         ],
         connections: [
           {
+            targetId: 'ai-cuda-pytorch-cluster',
+            relation: '3D architectural view of the Slurm/K8s, PyTorch FSDP2/Megatron, CUDA kernel, and NCCL fabric stack driving this 4D schedule'
+          },
+          {
             targetId: 'ai-data-checkpoint-pipeline',
             relation: 'Ingests continuous tokenized multimodal batches and writes periodic fault-tolerant cluster checkpoints to NVMe-oF'
           },
@@ -166,17 +1110,18 @@
       },
 
       /* --------------------------------------------------------------------
-         A02 — LLM Inference: Prefill vs. Decode, KV-Cache & MoE
+         A08 — LLM Inference: Prefill vs. Decode, KV-Cache & MoE (Interactive SVG)
          -------------------------------------------------------------------- */
       {
         id: 'ai-inference-prefill-decode',
-        number: 'A02',
+        number: 'A08',
         categoryId: 'inference',
         category: 'Disaggregated LLM Inference & KV-Cache Tiering',
         acronym: 'LLM INFERENCE',
         shortName: 'LLM Inference',
         title: 'LLM Serving — Compute-Bound Prefill vs Memory-Bound Decode, KV-Cache & MoE',
         subtitle: 'Roofline Split (TTFT GEMMs vs TPOT HBM Bandwidth), PagedAttention KV-Cache, Disaggregated Prefill→Decode & HBF/CXL Offload',
+        visualType: 'diagram',
         aliases: [
           'LLM Inference', 'Prefill', 'Decode', 'TTFT', 'Time to First Token', 'TPOT',
           'Time Per Output Token', 'ITL', 'KV-Cache', 'PagedAttention', 'vLLM', 'TensorRT-LLM',
@@ -233,6 +1178,10 @@
         ],
         connections: [
           {
+            targetId: 'ai-vllm-serving-path',
+            relation: '3D architectural view of the full L7-to-L6 prompt-to-token path across gateways, Dynamo/llm-d, vLLM, and KV tiering'
+          },
+          {
             targetId: 'ai-rag-pipeline',
             relation: 'Consumes reranked RAG context passages while leveraging RadixAttention prefix KV-Cache hits to avoid redundant prefill'
           },
@@ -270,17 +1219,18 @@
       },
 
       /* --------------------------------------------------------------------
-         A03 — RAG Heterogeneous System Pipeline
+         A09 — RAG Heterogeneous System Pipeline (Interactive Animated SVG)
          -------------------------------------------------------------------- */
       {
         id: 'ai-rag-pipeline',
-        number: 'A03',
+        number: 'A09',
         categoryId: 'retrieval',
         category: 'Heterogeneous Retrieval & Grounded Inference',
         acronym: 'RAG PIPELINE',
         shortName: 'RAG Pipeline',
         title: 'Retrieval-Augmented Generation (RAG) Heterogeneous System Pipeline',
         subtitle: 'End-to-End Orchestration Across DPU Ingress → Dense Embedding → Hybrid BM25 + ANN Vector Search → Cross-Encoder Rerank → LLM',
+        visualType: 'diagram',
         aliases: [
           'RAG', 'Retrieval-Augmented Generation', 'GraphRAG', 'Agentic RAG', 'Hybrid Search',
           'BM25', 'Reciprocal Rank Fusion', 'RRF', 'Dense Embedding', 'Cross-Encoder Reranker',
@@ -336,6 +1286,10 @@
         ],
         connections: [
           {
+            targetId: 'ai-7layer-stack',
+            relation: 'Connects Layer 7 RAG/agent orchestration (LlamaIndex, LangGraph) with Layer 4 vector stores and Layer 6 serving'
+          },
+          {
             targetId: 'ai-vector-db',
             relation: 'Invokes sub-10 ms billion-scale ANN semantic lookups across HNSW in-memory and DiskANN SSD-backed vector shards'
           },
@@ -367,17 +1321,18 @@
       },
 
       /* --------------------------------------------------------------------
-         A04 — Vector Database & Billion-Scale ANN Search
+         A10 — Vector Database & Billion-Scale ANN Search (Interactive SVG)
          -------------------------------------------------------------------- */
       {
         id: 'ai-vector-db',
-        number: 'A04',
+        number: 'A10',
         categoryId: 'retrieval',
         category: 'Approximate Nearest Neighbor (ANN) Search Systems',
         acronym: 'VECTOR DB / ANN',
         shortName: 'Vector DB',
         title: 'Vector Database & Billion-Scale ANN Search (HNSW, DiskANN, PQ & CXL)',
         subtitle: 'Pointer-Chasing TLB/DRAM Stalls in HNSW vs Parallel NVMe io_uring 4 KB Reads in DiskANN, Product Quantization & GPU CAGRA',
+        visualType: 'diagram',
         aliases: [
           'Vector Database', 'ANN', 'Approximate Nearest Neighbor', 'HNSW', 'Hierarchical Navigable Small World',
           'DiskANN', 'Vamana', 'IVF-PQ', 'Product Quantization', 'PQ', 'RaBitQ', 'ScaNN',
@@ -433,6 +1388,10 @@
         ],
         connections: [
           {
+            targetId: 'ai-7layer-stack',
+            relation: 'Anchors Layer 4 vector databases (Milvus, Qdrant, pgvector, FAISS, DiskANN) inside the 7-layer AI stack'
+          },
+          {
             targetId: 'mmu-tlb',
             targetNumber: '#11',
             targetAcronym: 'MMU / TLB',
@@ -476,17 +1435,18 @@
       },
 
       /* --------------------------------------------------------------------
-         A05 — Post-Training: SFT, LoRA / QLoRA & RLHF / GRPO
+         A11 — Post-Training: SFT, LoRA / QLoRA & RLHF / GRPO (Interactive SVG)
          -------------------------------------------------------------------- */
       {
         id: 'ai-finetuning-rlhf',
-        number: 'A05',
+        number: 'A11',
         categoryId: 'training',
         category: 'Post-Training Alignment & Reasoning RL',
         acronym: 'LoRA / RLHF',
         shortName: 'LoRA & RLHF',
         title: 'Post-Training — SFT, LoRA / QLoRA & RLHF / GRPO Reasoning Loops',
         subtitle: 'NF4 Quantized Base Weights + FP16 Adapters, Paged CPU/CXL Optimizer Offload & Multi-Actor Rollout → Verifier → Policy RL Loops',
+        visualType: 'diagram',
         aliases: [
           'Post-Training', 'Fine-Tuning', 'SFT', 'Supervised Fine-Tuning', 'PEFT', 'LoRA',
           'Low-Rank Adaptation', 'QLoRA', 'NF4', '4-bit NormalFloat', 'Paged Optimizers',
@@ -543,6 +1503,10 @@
         ],
         connections: [
           {
+            targetId: 'ai-lifecycle-phases',
+            relation: 'Zooms into Phase 3 of the 6-phase AI lifecycle where vLLM/SGLang rollouts bridge directly into PyTorch/Megatron policy learners'
+          },
+          {
             targetId: 'ai-pretraining-3d',
             relation: 'Shares TP/FSDP gradient collective primitives in the Policy Learner stage while coupling them to asynchronous RL rollout loops'
           },
@@ -580,17 +1544,18 @@
       },
 
       /* --------------------------------------------------------------------
-         A06 — Multimodal Data Ingestion & Checkpointing
+         A12 — Multimodal Data Ingestion & Checkpointing (Interactive SVG)
          -------------------------------------------------------------------- */
       {
         id: 'ai-data-checkpoint-pipeline',
-        number: 'A06',
+        number: 'A12',
         categoryId: 'training',
         category: 'AI Data Preprocessing & Fault-Tolerant Persistence',
         acronym: 'DATA & CKPT',
         shortName: 'Data & Ckpt',
         title: 'Multimodal Data Ingestion, Tokenization & Fault-Tolerant Checkpointing',
         subtitle: '400G/800G DPU Ingest, CPU SIMD Deduplication/Decode/BPE, GPUDirect Parquet/WebDataset Streaming & Two-Tier Async Checkpointing',
+        visualType: 'diagram',
         aliases: [
           'AI Data Pipeline', 'Data Ingestion', 'Dataloader', 'Multimodal Preprocessing',
           'MinHash Deduplication', 'BPE Tokenization', 'WebDataset', 'Parquet', 'MosaicML Streaming',
@@ -646,6 +1611,10 @@
           }
         ],
         connections: [
+          {
+            targetId: 'ai-checkpoint-storage-loop',
+            relation: '3D architectural view of Core Data Flow 1 bridging Lustre/WEKA/VAST/S3, PyTorch DCP/Orbax async saves, and safetensors export'
+          },
           {
             targetId: 'ai-pretraining-3d',
             relation: 'Protects multi-thousand-GPU training goodput (>95%) against frequent hardware faults via sub-second in-memory snapshot barriers'
